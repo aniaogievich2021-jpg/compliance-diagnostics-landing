@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Комплаенс-диагностика для криптобирж и финтеха</title>
-<meta name="description" content="Диагностика системы ПОД/ФТ криптобиржи или финтеха по 15 направлениям: реестр недостатков, план исправлений, обучение команды. Экспресс-оценка за 5 рабочих дней.">
+<meta name="description" content="Оценка системы ПОД/ФТ/ФРОМУ криптобиржи, VASP или финтеха по 15 направлениям на основе Рекомендаций ФАТФ: реестр недостатков, план корректирующих мероприятий, обучение персонала. Экспресс-оценка за 5 рабочих дней.">
 <style>
 :root {
   color-scheme: light;
@@ -201,11 +201,31 @@ section + section { border-top: 1px solid var(--border); }
 footer .container { padding-top: 24px; padding-bottom: 28px; }
 .small { font-size: .85rem; margin: 0; max-width: none; }
 
+
+/* Practice strip */
+#practice { background: var(--navy); color: #ffffff; border-top: 0; }
+#practice .container { padding-top: 40px; padding-bottom: 40px; }
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px 28px; }
+.strip b { display: block; font-family: var(--serif); font-size: 1.9rem; line-height: 1.1; color: #7fe0bf; font-variant-numeric: lining-nums tabular-nums; }
+.strip span { display: block; margin-top: 6px; font-size: .9rem; color: #c4d4cd; line-height: 1.45; }
+
+/* FATF tags */
+.fatf { display: inline-block; margin-top: 8px; background: var(--accent-tint); color: var(--accent-dark); font-size: .78rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+.fineprint { color: var(--muted); font-size: .85rem; margin-top: 18px; max-width: 70ch; }
+
+/* Principles */
+.principles { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.principles li { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.principles strong { display: block; margin-bottom: 6px; font-size: 1.05rem; }
+.principles p { margin: 0; font-size: .96rem; color: var(--muted); }
+.principles .k { font-family: var(--serif); color: var(--accent); font-size: 1.4rem; display: block; margin-bottom: 4px; }
+
 /* Responsive */
 @media (min-width: 720px) {
   .thesis { grid-template-columns: repeat(3, 1fr); }
   .contrast { grid-template-columns: 1fr 1fr; }
   .dir-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .principles { grid-template-columns: repeat(3, 1fr); }
   .stage dl { grid-template-columns: 1fr 1fr; gap: 16px; }
 }
 @media (max-width: 640px) {
@@ -264,64 +284,74 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 </div>
 
 <section id="hero"><div class="container">
-<span class="eyebrow">Диагностика ПОД/ФТ · криптобиржи и финтех</span>
+<span class="eyebrow">ПОД/ФТ/ФРОМУ · виртуальные активы · финтех</span>
 <h1>Выявлю несоответствия в ПОД/ФТ криптокомпании <span>до проверки регулятора</span></h1>
-<p class="lead">Для MLRO криптобирж и финтеха перед лицензированием, аудитом или после смены руководства: реестр недостатков, план корректирующих мероприятий и обучение команды.</p>
+<p class="lead">Для MLRO и ответственных должностных лиц VASP и финтех-компаний: оценка системы внутреннего контроля по 15 направлениям, план корректирующих мероприятий и обучение персонала.</p>
 <p><a class="btn" href="#cta">Записаться на консультацию</a></p>
 <div class="stats">
-<div class="stat"><b data-count="15">15</b><span>направлений комплаенса</span></div>
+<div class="stat"><b data-count="15">15</b><span>направлений оценки системы ПОД/ФТ</span></div>
 <div class="stat"><b data-count="5">5</b><span>рабочих дней: экспресс-оценка</span></div>
 <div class="stat"><b>6–8</b><span>недель: полная диагностика</span></div>
 </div>
-<p class="callout">Это не аудит: аудитор фиксирует несоответствия, а я помогаю их устранить и обучаю вашу команду.</p>
+<p class="callout">Это не аудит: аудитор фиксирует несоответствия, а я помогаю устранить их причины и обучаю персонал.</p>
+</div></section>
+
+<section id="practice" aria-label="Практика"><div class="container">
+<div class="strip">
+<div><b>15+</b><span>специалистов в команде под моим руководством</span></div>
+<div><b>1 000+</b><span>контрагентов: due diligence и каскадное установление UBO</span></div>
+<div><b>Big Four</b><span>аудит: доказательная база и устранение замечаний</span></div>
+<div><b>ФАТФ</b><span>методология на Рекомендациях ФАТФ; основной режим: Республика Беларусь</span></div>
+</div>
 </div></section>
 
 <section id="problem"><div class="container">
-<h2 class="reveal">Почему оценку системы ПОД/ФТ нужно проводить заранее</h2>
+<h2 class="reveal">Почему систему ПОД/ФТ нужно оценивать до проверки регулятора</h2>
 <ul class="thesis">
 <li class="reveal">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.6 11.8-11 14C9.6 26.8 5 22 5 15V7z"/><path d="M11.5 16l3 3 6-6.5"/></svg>
 <strong>Требования к VASP</strong>
-<p>Требования к поставщикам услуг в сфере виртуальных активов (VASP) имеют специфику, которую легко недооценить при построении системы внутреннего контроля.</p>
+<p>Регулирование поставщиков услуг в сфере виртуальных активов (R.15 ФАТФ) имеет специфику: лицензирование, Travel Rule, оценка рисков технологий и продуктов до их запуска. Её легко недооценить при построении системы внутреннего контроля.</p>
 </li>
 <li class="reveal" style="--d:.1s">
 <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="9" height="9" rx="2"/><rect x="20" y="4" width="9" height="9" rx="2"/><rect x="20" y="20" width="9" height="9" rx="2"/><path d="M12 15l8-7M12 18l8 7"/></svg>
-<strong>Блокчейн-аналитика</strong>
-<p>Оценка рисков адресов и движения средств должна быть интегрирована в процедуры мониторинга, а не работать изолированно от них.</p>
+<strong>Блокчейн-аналитика (KYT)</strong>
+<p>Риск-скоринг адресов и потоков средств должен быть встроен в процедуры мониторинга транзакций и принятия решений, а не работать отдельно от них.</p>
 </li>
 <li class="reveal" style="--d:.2s">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V4"/><path d="M6 5h18l-4 6 4 6H6"/></svg>
-<strong>Работа с высоким риском</strong>
-<p>Клиенты, юрисдикции и операции повышенного риска требуют отдельных процедур и документированной логики принятия решений.</p>
+<strong>Высокий риск</strong>
+<p>Клиенты, операции и юрисдикции повышенного риска, включая страны из списков ФАТФ, требуют усиленных мер надлежащей проверки (EDD) и документированной логики решений.</p>
 </li>
 </ul>
 <div class="contrast">
-<div class="risk reveal"><h3>Риск</h3><ul><li>Замечания регулятора на этапе лицензирования.</li><li>Недостатки системы внутреннего контроля, которые выявляются слишком поздно.</li></ul></div>
-<div class="result reveal" style="--d:.1s"><h3>Результат диагностики</h3><ul><li>Реестр недостатков с приоритизацией по уровню риска.</li><li>План корректирующих мероприятий.</li><li>Обучение команды на разборе собственных кейсов.</li><li>Повторная оценка после исправлений.</li></ul></div>
+<div class="risk reveal"><h3>Риск</h3><ul><li>Замечания регулятора на этапе лицензирования.</li><li>Недостатки системы внутреннего контроля, выявленные слишком поздно: при проверке или инциденте.</li></ul></div>
+<div class="result reveal" style="--d:.1s"><h3>Результат диагностики</h3><ul><li>Реестр недостатков с приоритизацией по уровню риска (критично / важно / улучшение).</li><li>План корректирующих мероприятий с обоснованием по каждой находке.</li><li>Обучение персонала на разборе собственных кейсов компании.</li><li>Повторная оценка: подтверждение устранения недостатков.</li></ul></div>
 </div>
-<p class="note muted reveal">Только начинаете работать с криптоактивами? Помогу выстроить систему ПОД/ФТ корректно с самого начала.</p>
+<p class="note muted reveal">Только начинаете работать с виртуальными активами? Помогу выстроить систему ПОД/ФТ с нуля, с учётом риск-ориентированного подхода.</p>
 </div></section>
 
 <section id="directions"><div class="container">
-<h2 class="reveal">15 направлений: что проверяю и как</h2>
-<p class="section-lead reveal">Нажмите на направление, чтобы увидеть, что именно входит в проверку и на каких материалах она строится.</p>
+<h2 class="reveal">15 направлений оценки</h2>
+<p class="section-lead reveal">Нажмите на направление, чтобы увидеть предмет проверки, материалы и соответствующие Рекомендации ФАТФ.</p>
 <div class="dir-grid">
-<details class="dir reveal"><summary><span class="num">1</span>Управление и правила внутреннего контроля<span class="chev"></span></summary><div class="dir-body"><p>Правила внутреннего контроля, роли и полномочия MLRO, отчётность руководству.</p><small><b>Как проверяю:</b> документы и интервью</small></div></details>
-<details class="dir reveal"><summary><span class="num">2</span>Оценка рисков<span class="chev"></span></summary><div class="dir-body"><p>Риск-оценка бизнеса, услуг и клиентов: есть ли разделение на неотъемлемый и остаточный риск, связана ли оценка с контролями.</p><small><b>Как проверяю:</b> документы и методология</small></div></details>
-<details class="dir reveal"><summary><span class="num">3</span>KYC/KYB, CDD/EDD<span class="chev"></span></summary><div class="dir-body"><p>Идентификация, верификация, критерии EDD, повторная идентификация, PEP.</p><small><b>Как проверяю:</b> выборка кейсов онбординга</small></div></details>
-<details class="dir reveal"><summary><span class="num">4</span>SOF/SOW и UBO<span class="chev"></span></summary><div class="dir-body"><p>Глубина проверки источников средств, каскад UBO у юридических лиц.</p><small><b>Как проверяю:</b> выборка кейсов</small></div></details>
-<details class="dir reveal"><summary><span class="num">5</span>Санкции<span class="chev"></span></summary><div class="dir-body"><p>Скрининг клиентов и контрагентов, списки OFAC, EU, UN, реакция на новые пакеты, обработка совпадений.</p><small><b>Как проверяю:</b> настройки инструмента и выборка совпадений</small></div></details>
-<details class="dir reveal"><summary><span class="num">6</span>Мониторинг транзакций<span class="chev"></span></summary><div class="dir-body"><p>Покрывают ли сценарии риски бизнеса (структурирование, третьи лица, цикличность), пороги, доля ложных срабатываний, сроки разбора алертов.</p><small><b>Как проверяю:</b> список сценариев и выборка алертов</small></div></details>
-<details class="dir reveal"><summary><span class="num">7</span>Блокчейн-аналитика (KYT)<span class="chev"></span></summary><div class="dir-body"><p>Риск-скоринг входящих и исходящих операций, настройка порогов, ончейн-расследования.</p><small><b>Как проверяю:</b> настройки и выборка кейсов</small></div></details>
-<details class="dir reveal"><summary><span class="num">8</span>Travel Rule<span class="chev"></span></summary><div class="dir-body"><p>Передача данных отправителя и получателя, работа с unhosted wallets, due diligence VASP-контрагентов.</p><small><b>Как проверяю:</b> процедуры и выборка</small></div></details>
-<details class="dir reveal"><summary><span class="num">9</span>Контрагенты<span class="chev"></span></summary><div class="dir-body"><p>Due diligence партнёров, VASP и платёжных провайдеров, периодический пересмотр.</p><small><b>Как проверяю:</b> реестр и досье</small></div></details>
-<details class="dir reveal"><summary><span class="num">10</span>Антифрод<span class="chev"></span></summary><div class="dir-body"><p>Выявление клиентов под влиянием мошенников, account takeover, скрипты вмешательства, коммуникация с клиентом.</p><small><b>Как проверяю:</b> сценарии, выборка обращений, интервью с поддержкой</small></div></details>
-<details class="dir reveal"><summary><span class="num">11</span>Отчётность регулятору<span class="chev"></span></summary><div class="dir-body"><p>Сообщения о подозрительных операциях: сроки, качество обоснования, ответы на запросы.</p><small><b>Как проверяю:</b> выборка сообщений</small></div></details>
-<details class="dir reveal"><summary><span class="num">12</span>Хранение данных и аудит-трейл<span class="chev"></span></summary><div class="dir-body"><p>Сроки хранения, восстанавливается ли история решения по кейсу.</p><small><b>Как проверяю:</b> выборка кейсов</small></div></details>
-<details class="dir reveal"><summary><span class="num">13</span>Команда и качество<span class="chev"></span></summary><div class="dir-body"><p>Нагрузка, SLA, контроль качества, KPI, обучение.</p><small><b>Как проверяю:</b> метрики и интервью</small></div></details>
-<details class="dir reveal"><summary><span class="num">14</span>Инструменты и вендоры<span class="chev"></span></summary><div class="dir-body"><p>Подходят ли инструменты рискам, нет ли дублирования, что в договорах.</p><small><b>Как проверяю:</b> стек и договоры</small></div></details>
-<details class="dir reveal"><summary><span class="num">15</span>Коммуникация с клиентом<span class="chev"></span></summary><div class="dir-body"><p>Понятны ли клиенту запросы KYC/SOF, нет ли формулировок, которые копируют мошенники.</p><small><b>Как проверяю:</b> шаблоны писем и экраны приложения</small></div></details>
+<details class="dir reveal"><summary><span class="num">1</span>Управление и внутренний контроль<span class="chev"></span></summary><div class="dir-body"><p>Правила внутреннего контроля (ПВК), роли и полномочия MLRO (ответственного должностного лица), отчётность перед руководством.</p><small><b>Материалы проверки:</b> документы и интервью</small><span class="fatf">ФАТФ: R.18</span></div></details>
+<details class="dir reveal"><summary><span class="num">2</span>Оценка рисков<span class="chev"></span></summary><div class="dir-body"><p>Внутренняя оценка рисков по клиентам, услугам, продуктам и географии: разделение на неотъемлемый и остаточный риск, связь оценки с контролями.</p><small><b>Материалы проверки:</b> документы и методология</small><span class="fatf">ФАТФ: R.1</span></div></details>
+<details class="dir reveal"><summary><span class="num">3</span>KYC/KYB, CDD/EDD<span class="chev"></span></summary><div class="dir-body"><p>Идентификация и верификация, критерии усиленной проверки (EDD), актуализация данных, PEP.</p><small><b>Материалы проверки:</b> выборка кейсов онбординга</small><span class="fatf">ФАТФ: R.10, R.12</span></div></details>
+<details class="dir reveal"><summary><span class="num">4</span>Источники средств и бенефициары (SOF/SOW, UBO)<span class="chev"></span></summary><div class="dir-body"><p>Глубина проверки источников средств и богатства, каскадное установление бенефициарных владельцев юридических лиц.</p><small><b>Материалы проверки:</b> выборка кейсов</small><span class="fatf">ФАТФ: R.10, R.24–25</span></div></details>
+<details class="dir reveal"><summary><span class="num">5</span>Санкционный скрининг<span class="chev"></span></summary><div class="dir-body"><p>Скрининг клиентов, контрагентов и бенефициаров по спискам ООН, ЕС и OFAC, реакция на новые пакеты санкций, обработка совпадений, замораживание.</p><small><b>Материалы проверки:</b> настройки инструмента и выборка совпадений</small><span class="fatf">ФАТФ: R.6, R.7</span></div></details>
+<details class="dir reveal"><summary><span class="num">6</span>Мониторинг транзакций<span class="chev"></span></summary><div class="dir-body"><p>Покрытие рисков бизнеса сценариями (структурирование, третьи лица, цикличность), пороги, доля ложных срабатываний, сроки разбора алертов.</p><small><b>Материалы проверки:</b> список сценариев и выборка алертов</small><span class="fatf">ФАТФ: R.10, R.20</span></div></details>
+<details class="dir reveal"><summary><span class="num">7</span>Блокчейн-аналитика (KYT)<span class="chev"></span></summary><div class="dir-body"><p>Риск-скоринг входящих и исходящих операций, настройка порогов, ончейн-расследования.</p><small><b>Материалы проверки:</b> настройки и выборка кейсов</small><span class="fatf">ФАТФ: R.15</span></div></details>
+<details class="dir reveal"><summary><span class="num">8</span>Travel Rule<span class="chev"></span></summary><div class="dir-body"><p>Передача и получение данных отправителя и получателя, работа с unhosted-кошельками, due diligence VASP-контрагентов.</p><small><b>Материалы проверки:</b> процедуры и выборка</small><span class="fatf">ФАТФ: R.16, R.15</span></div></details>
+<details class="dir reveal"><summary><span class="num">9</span>Контрагенты<span class="chev"></span></summary><div class="dir-body"><p>Due diligence партнёров, VASP и платёжных провайдеров, периодический пересмотр.</p><small><b>Материалы проверки:</b> реестр и досье</small><span class="fatf">ФАТФ: R.15</span></div></details>
+<details class="dir reveal"><summary><span class="num">10</span>Антифрод<span class="chev"></span></summary><div class="dir-body"><p>Выявление клиентов под влиянием мошенников, захват аккаунтов (account takeover), скрипты вмешательства, коммуникация с клиентом.</p><small><b>Материалы проверки:</b> сценарии, выборка обращений, интервью со службой поддержки</small></div></details>
+<details class="dir reveal"><summary><span class="num">11</span>Отчётность регулятору<span class="chev"></span></summary><div class="dir-body"><p>Сообщения о подозрительных операциях: сроки, качество обоснования, ответы на запросы органа финансового мониторинга.</p><small><b>Материалы проверки:</b> выборка сообщений</small><span class="fatf">ФАТФ: R.20, R.21</span></div></details>
+<details class="dir reveal"><summary><span class="num">12</span>Хранение данных и аудит-трейл<span class="chev"></span></summary><div class="dir-body"><p>Сроки хранения, возможность восстановить историю принятия решения по кейсу.</p><small><b>Материалы проверки:</b> выборка кейсов</small><span class="fatf">ФАТФ: R.11</span></div></details>
+<details class="dir reveal"><summary><span class="num">13</span>Команда и качество<span class="chev"></span></summary><div class="dir-body"><p>Нагрузка, SLA, контроль качества, KPI, обучение персонала.</p><small><b>Материалы проверки:</b> метрики и интервью</small><span class="fatf">ФАТФ: R.18</span></div></details>
+<details class="dir reveal"><summary><span class="num">14</span>Инструменты и вендоры<span class="chev"></span></summary><div class="dir-body"><p>Соответствие инструментов рискам, дублирование функций, условия договоров.</p><small><b>Материалы проверки:</b> стек и договоры</small></div></details>
+<details class="dir reveal"><summary><span class="num">15</span>Коммуникация с клиентом<span class="chev"></span></summary><div class="dir-body"><p>Понятность запросов KYC/SOF, отсутствие формулировок, которые копируют мошенники.</p><small><b>Материалы проверки:</b> шаблоны писем и экраны приложения</small></div></details>
 </div>
+<p class="fineprint reveal">Номера Рекомендаций ФАТФ приведены для ориентира. Оценка опирается на действующий текст стандарта и применимое национальное регулирование.</p>
 </div></section>
 
 <section id="process"><div class="container">
@@ -332,8 +362,8 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 <span class="dot">1</span>
 <div class="stage-head"><h3>Экспресс-оценка</h3><span class="badge">5 рабочих дней</span></div>
 <dl>
-<div><dt>Что входит</dt><dd>Интервью с руководителем, документы, выборка кейсов по ключевым направлениям.</dd></div>
-<div><dt>Результат</dt><dd>Карта проблем по всем 15 направлениям и топ-5 рисков.
+<div><dt>Что входит</dt><dd>Интервью с руководителем комплаенс-функции, документы, выборка кейсов по ключевым направлениям.</dd></div>
+<div><dt>Результат</dt><dd>Карта проблем по 15 направлениям и топ-5 рисков.
 <p class="legend"><span><i class="g"></i>зелёный: в порядке</span><span><i class="y"></i>жёлтый: требует внимания</span><span><i class="r"></i>красный: критично</span></p></dd></div>
 </dl>
 </div>
@@ -341,8 +371,8 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 <span class="dot">2</span>
 <div class="stage-head"><h3>Полная диагностика и обучение</h3><span class="badge">6–8 недель</span></div>
 <dl>
-<div><dt>Что входит</dt><dd>Глубокий разбор жёлтых и красных зон, план исправлений, обучающие сессии по найденным ошибкам, памятки «правило + пример».</dd></div>
-<div><dt>Результат</dt><dd>Отчёт, план корректирующих мероприятий, обученная команда.</dd></div>
+<div><dt>Что входит</dt><dd>Углублённый разбор жёлтых и красных зон, план корректирующих мероприятий, обучающие сессии по выявленным ошибкам, памятки «правило + пример».</dd></div>
+<div><dt>Результат</dt><dd>Отчёт, план корректирующих мероприятий, обученный персонал.</dd></div>
 </dl>
 </div>
 <div class="stage">
@@ -350,23 +380,32 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 <div class="stage-head"><h3>Повторная оценка</h3><span class="badge">примерно через месяц после исправлений</span></div>
 <dl>
 <div><dt>Что входит</dt><dd>Новая выборка кейсов.</dd></div>
-<div><dt>Результат</dt><dd>Доля ошибок до и после: видно, что именно исправлено.</dd></div>
+<div><dt>Результат</dt><dd>Динамика доли ошибок до и после: подтверждение устранения недостатков.</dd></div>
 </dl>
 </div>
 </div>
 <p class="after-note reveal">При необходимости повторную оценку можно проводить регулярно, например раз в квартал.</p>
 </div></section>
 
+<section id="approach"><div class="container">
+<h2 class="reveal">Принципы оценки</h2>
+<ul class="principles">
+<li class="reveal"><span class="k">1</span><strong>Риск-ориентированный подход</strong><p>Меры оцениваются по уровню риска бизнеса, клиентов и продуктов: усиленные при высоком риске, упрощённые при низком.</p></li>
+<li class="reveal" style="--d:.1s"><span class="k">2</span><strong>Находка с основанием</strong><p>Каждая находка помечается критичностью (критично / важно / улучшение) и основанием: прямое требование нормы со ссылкой на статью либо вывод из риск-ориентированного подхода.</p></li>
+<li class="reveal" style="--d:.2s"><span class="k">3</span><strong>Обязанности не завышаются</strong><p>Обязанности сверх требований нормы не вменяются: основание каждой находки указывается явно, и требование нормы отличается от рекомендации.</p></li>
+</ul>
+</div></section>
+
 <section id="author"><div class="container">
-<h2 class="reveal">Кто проводит диагностику</h2>
+<h2 class="reveal">Кто проводит оценку</h2>
 <div class="author-card reveal">
-<p>Практик комплаенса в криптоиндустрии:</p>
+<p>Практикующий руководитель комплаенс-функции в индустрии виртуальных активов:</p>
 <ul class="facts">
-<li>полный цикл ПОД/ФТ;</li>
+<li>полный цикл комплаенса;</li>
 <li>руководство командой 15+ специалистов;</li>
-<li>ответственность за доказательную базу и устранение замечаний на аудите Big Four;</li>
-<li>due diligence 1 000+ контрагентов;</li>
-<li>основной опыт — режим Республики Беларусь, методология на основе рекомендаций ФАТФ, есть опыт работы и с другими регуляциями.</li>
+<li>ответственность за доказательную базу и устранение замечаний по результатам аудита Big Four;</li>
+<li>due diligence 1 000+ контрагентов, каскадное установление бенефициарных владельцев;</li>
+<li>основной опыт: режим Республики Беларусь, включая требования Парка высоких технологий (ПВТ) и Национального банка; методология на основе Рекомендаций ФАТФ; опыт работы и с другими регуляциями.</li>
 </ul>
 </div>
 </div></section>
@@ -374,11 +413,10 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 <section id="faq"><div class="container">
 <h2 class="reveal">Частые вопросы</h2>
 <div class="faq reveal">
-<details><summary>Для кого подходит диагностика?</summary><div class="answer"><p>Для небольших и средних VASP и финтех-компаний: перед лицензированием, перед аудитом, после смены MLRO или после претензии регулятора.</p></div></details>
-<details><summary>В какой юрисдикции вы работаете?</summary><div class="answer"><p>Основной опыт — режим Республики Беларусь. Методология построена на рекомендациях ФАТФ, есть опыт работы и с другими регуляциями. Как это применимо к вашей юрисдикции, обсудим на консультации.</p></div></details>
-<details><summary>Чем это отличается от аудита Big Four?</summary><div class="answer"><p>Аудитор фиксирует несоответствия. Я их тоже нахожу, но дальше помогаю устранить и обучаю команду на найденных ошибках. Повторная оценка показывает долю ошибок до и после.</p></div></details>
-<details><summary>Как оформляются находки?</summary><div class="answer"><p>Каждая находка помечается критичностью (критично / важно / улучшение) и основанием: прямое требование нормы со ссылкой на статью либо вывод из риск-ориентированного подхода. Обязанности сверх требований нормы не вменяются.</p></div></details>
-<details><summary>Что нужно от нашей команды?</summary><div class="answer"><p>Документы, доступ к настройкам инструментов, выборка кейсов и интервью с руководителем и сотрудниками, в том числе службы поддержки. Доступ к данным клиентов предоставляется после NDA и договора об обработке данных.</p></div></details>
+<details><summary>Для кого подходит диагностика?</summary><div class="answer"><p>Для небольших и средних VASP и финтех-компаний: перед лицензированием, перед внешним аудитом, после смены MLRO или после претензии регулятора.</p></div></details>
+<details><summary>В какой юрисдикции вы работаете?</summary><div class="answer"><p>Основной опыт: режим Республики Беларусь. Методология построена на Рекомендациях ФАТФ, есть опыт работы и с другими регуляциями. Как это применимо к вашей юрисдикции, обсудим на консультации.</p></div></details>
+<details><summary>Чем это отличается от аудита Big Four?</summary><div class="answer"><p>Аудитор фиксирует несоответствия. Я их тоже выявляю, но дальше помогаю устранить причины и обучаю персонал на найденных ошибках. Повторная оценка показывает динамику доли ошибок.</p></div></details>
+<details><summary>Что нужно от нашей команды?</summary><div class="answer"><p>Документы, доступ к настройкам инструментов, выборка кейсов и интервью с руководителем и сотрудниками, в том числе службы поддержки. Доступ к данным клиентов предоставляется после подписания NDA и договора об обработке данных.</p></div></details>
 <details><summary>Можно ли провести только экспресс-оценку?</summary><div class="answer"><p>Да. Это отдельный этап: по его итогам вы решаете, нужна ли полная диагностика.</p></div></details>
 <details><summary>Сколько это стоит?</summary><div class="answer"><p>Стоимость обсуждается на консультации. Первая консультация бесплатная.</p></div></details>
 <details><summary>Это юридическое заключение?</summary><div class="answer"><p>Нет. Диагностика содержит рекомендации и не заменяет юридическое заключение.</p></div></details>
@@ -396,7 +434,7 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 </div></section>
 
 <footer id="footer"><div class="container">
-<p class="muted small">Диагностика не является юридической консультацией и не гарантирует получение лицензии или положительный результат проверки регулятора.</p>
+<p class="muted small">Диагностика содержит рекомендации, не является юридическим заключением и не гарантирует получение лицензии или положительный результат проверки регулятора.</p>
 </div></footer>
 
 <script>
