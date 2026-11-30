@@ -45,6 +45,14 @@ h1 { font-size: 2.4rem; letter-spacing: -.01em; }
 .lead { font-size: 1.2rem; max-width: 40em; }
 #hero .container { padding-top: 72px; padding-bottom: 72px; }
 section + section, footer { border-top: 1px solid var(--border); }
+.thesis, .steps { padding-left: 1.2em; }
+.thesis li, .steps li { margin-bottom: .6em; }
+.contrast { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 24px 0; }
+.contrast > div { border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; }
+.contrast h3 { font-size: 1.05rem; }
+.contrast ul { margin: 0; padding-left: 1.2em; }
+.note { border-left: 3px solid var(--accent); padding-left: 16px; }
+@media (min-width: 640px) { .contrast { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) {
   .container { padding: 32px 16px; }
   h1 { font-size: 1.75rem; }
@@ -61,8 +69,31 @@ section + section, footer { border-top: 1px solid var(--border); }
 <p><a class="btn" href="#cta">Записаться на консультацию</a></p>
 <p class="muted">Для VASP и финтехов: перед лицензированием, аудитом, после смены MLRO</p>
 </div></section>
-<section id="problem"><div class="container"></div></section>
-<section id="process"><div class="container"></div></section>
+<section id="problem"><div class="container">
+<h2>Почему диагностика нужна заранее</h2>
+<ul class="thesis">
+<li>Требования к VASP (поставщикам услуг с криптоактивами) шире, чем у обычного финтеха, и их проще пропустить, чем кажется.</li>
+<li>Блокчейн-аналитика: оценка рисков адресов и движения средств должна быть встроена в процессы, а не работать отдельно от них.</li>
+<li>Работа с высоким риском: клиенты, юрисдикции и операции требуют отдельного управления и понятной логики решений.</li>
+</ul>
+<div class="contrast">
+<div><h3>Риск</h3><ul><li>Претензии регулятора перед лицензированием.</li><li>Пробелы, о которых команда узнаёт слишком поздно.</li></ul></div>
+<div><h3>Результат диагностики</h3><ul><li>Карта проблем с приоритетами.</li><li>План исправлений.</li><li>Обучение команды на её же ошибках.</li><li>Повторный срез.</li></ul></div>
+</div>
+<p>Диагностика охватывает направления: оценка рисков, KYC, санкции, мониторинг транзакций, Travel Rule, антифрод, блокчейн-аналитика, управление высоким риском.</p>
+<p><strong>Для CEO:</strong> экспресс-срез занимает 5 рабочих дней, полная диагностика 6–8 недель. Стоимость обсуждается на консультации.</p>
+<p>Чем это отличается от Big Four: аудитор фиксирует несоответствия, а я помогаю их устранить и обучаю вашу команду.</p>
+<p class="note muted">Только начинаете работать с криптой? Диагностика поможет заложить процессы правильно с самого начала, до первых претензий.</p>
+</div></section>
+<section id="process"><div class="container">
+<h2>Порядок работы</h2>
+<ol class="steps">
+<li><strong>Экспресс-срез</strong> (5 рабочих дней): быстрая картина главных пробелов.</li>
+<li><strong>Полная диагностика по 15 направлениям</strong> (6–8 недель).</li>
+<li><strong>План исправлений и обучение команды.</strong></li>
+<li><strong>Повторный срез</strong> примерно через месяц после исправлений.</li>
+</ol>
+</div></section>
 <section id="cta"><div class="container"></div></section>
 <footer id="footer"><div class="container"></div></footer>
 </body>
