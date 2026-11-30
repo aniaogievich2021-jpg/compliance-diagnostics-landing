@@ -41,15 +41,26 @@ p { margin: 0 0 1em; }
 }
 .btn:hover { filter: brightness(.92); }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+h1 { font-size: 2.4rem; letter-spacing: -.01em; }
+.lead { font-size: 1.2rem; max-width: 40em; }
+#hero .container { padding-top: 72px; padding-bottom: 72px; }
 section + section, footer { border-top: 1px solid var(--border); }
 @media (max-width: 480px) {
   .container { padding: 32px 16px; }
+  h1 { font-size: 1.75rem; }
+  .lead { font-size: 1.05rem; }
+  #hero .container { padding-top: 32px; padding-bottom: 40px; }
   .btn { display: block; text-align: center; }
 }
 </style>
 </head>
 <body>
-<section id="hero"><div class="container"></div></section>
+<section id="hero"><div class="container">
+<h1>Выявим пробелы в комплаенсе до того, как их найдёт регулятор</h1>
+<p class="lead">Для MLRO и руководителей комплаенса криптобирж и финтеха: карта проблем с приоритетами, план исправлений и обучение вашей команды.</p>
+<p><a class="btn" href="#cta">Записаться на консультацию</a></p>
+<p class="muted">Для VASP и финтехов: перед лицензированием, аудитом, после смены MLRO</p>
+</div></section>
 <section id="problem"><div class="container"></div></section>
 <section id="process"><div class="container"></div></section>
 <section id="cta"><div class="container"></div></section>
