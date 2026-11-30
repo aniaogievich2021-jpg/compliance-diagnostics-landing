@@ -20,6 +20,7 @@
   --border: #dfe6f1;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(15, 26, 46, .05), 0 8px 24px rgba(15, 26, 46, .06);
+  --shadow-up: 0 2px 4px rgba(15, 26, 46, .06), 0 16px 36px rgba(15, 26, 46, .10);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -32,12 +33,14 @@ body {
   line-height: 1.6;
 }
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; letter-spacing: -.015em; }
-h2 { font-size: clamp(1.45rem, 4vw, 1.9rem); margin-bottom: .9em; }
+h2 { font-size: clamp(1.45rem, 4vw, 1.9rem); margin-bottom: .45em; }
 h3 { font-size: 1.05rem; }
 p { margin: 0 0 1em; max-width: 62ch; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
-.container { max-width: 880px; margin: 0 auto; padding: 72px 20px; }
+section { scroll-margin-top: 64px; }
+.container { max-width: 960px; margin: 0 auto; padding: 80px 20px; }
 .muted { color: var(--muted); }
+.section-lead { color: var(--muted); max-width: 52ch; margin-bottom: 2em; }
 .eyebrow {
   display: inline-block;
   background: var(--accent-tint);
@@ -49,6 +52,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-radius: 999px;
   margin-bottom: 20px;
 }
+
+/* Progress + top bar */
+#progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; z-index: 120; }
+#topbar {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 110;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-110%);
+  transition: transform .3s ease;
+}
+#topbar.show { transform: translateY(0); }
+.topbar-in { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 22px; }
+.topbar-title { font-weight: 700; margin-right: auto; font-size: .95rem; }
+.topbar-in a.nav { color: var(--muted); text-decoration: none; font-size: .92rem; }
+.topbar-in a.nav:hover { color: var(--accent); }
 
 /* Buttons */
 .btn {
@@ -63,36 +82,41 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(31, 95, 214, .28);
-  transition: background .15s, transform .15s, box-shadow .15s;
+  transition: background .2s, transform .2s, box-shadow .2s;
 }
-.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(31, 95, 214, .34); }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .btn-alt { background: transparent; color: var(--accent); box-shadow: none; }
-.btn-alt:hover { background: var(--accent-tint); color: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-alt:hover { background: var(--accent-tint); color: var(--accent-dark); border-color: var(--accent-dark); box-shadow: none; }
+.btn-sm { padding: 8px 18px; font-size: .92rem; box-shadow: none; }
 
 /* Hero */
-#hero { background: linear-gradient(180deg, #eef3fc 0%, #ffffff 100%); }
-#hero .container { padding-top: 88px; padding-bottom: 72px; }
+#hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #eef3fc 0%, #ffffff 100%); }
+#hero::before, #hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+#hero::before { width: 420px; height: 420px; right: -120px; top: -140px; background: #c9daf8; }
+#hero::after { width: 320px; height: 320px; left: -140px; bottom: -120px; background: #dbe8ff; }
+#hero .container { position: relative; z-index: 1; padding-top: 96px; padding-bottom: 80px; }
 h1 { font-size: clamp(1.85rem, 5.4vw, 3rem); max-width: 18em; margin-bottom: .55em; }
 h1 span { color: var(--accent); }
 .lead { font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--muted); max-width: 40em; margin-bottom: 1.6em; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 40px 0 28px; }
-.stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+.stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
 .stat b { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--accent); letter-spacing: -.02em; }
 .stat span { display: block; font-size: .9rem; color: var(--muted); margin-top: 4px; }
 .callout { border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; color: var(--muted); max-width: 40em; margin: 0; }
 
 section + section { border-top: 1px solid var(--border); }
-#problem, #author { background: var(--bg); }
-#process { background: var(--bg-soft); }
+#directions, #faq { background: var(--bg-soft); }
 
 /* Problem */
-.thesis { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
-.thesis li { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+.thesis { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 28px 0 36px; }
+.thesis li { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s, border-color .25s; }
+.thesis li:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); border-color: #c9daf8; }
 .thesis svg { width: 32px; height: 32px; stroke: var(--accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
 .thesis p { margin: 0; font-size: .98rem; }
 .thesis strong { display: block; margin-bottom: 6px; font-size: 1.05rem; }
-.contrast { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 36px; }
+.contrast { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0 0 32px; }
 .contrast > div { border-radius: var(--radius); padding: 22px 24px; }
 .contrast .risk { background: var(--bg-soft); border: 1px solid var(--border); }
 .contrast .result { background: var(--accent-tint); border: 1px solid #c9daf8; }
@@ -100,29 +124,59 @@ section + section { border-top: 1px solid var(--border); }
 .contrast li:last-child { margin-bottom: 0; }
 .contrast li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
 .contrast .result li::before { background: var(--accent); }
-.dir-title { font-weight: 600; margin-bottom: 12px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.chips li { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
 .note { border-left: 4px solid var(--accent); padding-left: 16px; margin: 0; }
 
+/* Directions */
+.dir-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.dir { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: box-shadow .25s, border-color .25s; }
+.dir:hover { box-shadow: var(--shadow-up); border-color: #c9daf8; }
+.dir[open] { border-color: var(--accent); }
+.dir summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.dir summary::-webkit-details-marker { display: none; }
+.dir summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; border-radius: var(--radius); }
+.dir .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-dark); font-size: .85rem; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
+.dir[open] .num { background: var(--accent); color: #fff; }
+.dir .chev { margin-left: auto; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .25s; flex: none; }
+.dir[open] .chev { transform: rotate(225deg); }
+.dir-body { padding: 0 18px 18px 64px; font-size: .95rem; }
+.dir-body p { margin: 0 0 .6em; max-width: none; }
+.dir-body small { display: block; color: var(--muted); }
+.dir-body small b { color: var(--text); font-weight: 600; }
+
 /* Process */
-.steps { counter-reset: step; display: grid; gap: 14px; }
-.steps li { counter-increment: step; position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px 18px 72px; box-shadow: var(--shadow); }
-.steps li::before {
-  content: counter(step);
-  position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
-  width: 36px; height: 36px; border-radius: 50%;
-  background: var(--accent); color: #fff; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-}
-.steps strong { display: block; }
-.steps span { color: var(--muted); font-size: .95rem; }
+.timeline { position: relative; display: grid; gap: 18px; margin-top: 28px; }
+.timeline::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: linear-gradient(var(--accent), #c9daf8); transform-origin: top; }
+.stage { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 22px 22px 70px; box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; }
+.stage:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
+.stage .dot { position: absolute; left: 6px; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--bg); }
+.stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+.stage-head h3 { margin: 0; }
+.badge { background: var(--accent-tint); color: var(--accent-dark); font-size: .82rem; font-weight: 600; padding: 3px 12px; border-radius: 999px; }
+.stage dl { margin: 0; display: grid; gap: 8px; font-size: .96rem; }
+.stage dt { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+.stage dd { margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.legend .g { background: #2e9e6b; } .legend .y { background: #e0a31b; } .legend .r { background: #d6453d; }
+.after-note { margin-top: 22px; color: var(--muted); }
 
 /* Author */
-.author-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+.author-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); max-width: 640px; }
 .author-card p { font-weight: 600; margin-bottom: 14px; }
 .facts li { position: relative; padding-left: 26px; margin-bottom: .6em; }
 .facts li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 10px; height: 6px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 760px; }
+.faq details { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); }
+.faq details[open] { border-color: var(--accent); }
+.faq summary { list-style: none; cursor: pointer; padding: 16px 20px; font-weight: 600; display: flex; gap: 12px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; border-radius: var(--radius); }
+.faq summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; line-height: 1; color: var(--accent); transition: transform .25s; flex: none; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq .answer { padding: 0 20px 18px; color: var(--muted); }
+.faq .answer p { margin: 0 0 .6em; }
 
 /* CTA */
 #cta { background: var(--navy); color: #ffffff; border-top: 0; }
@@ -139,80 +193,165 @@ section + section { border-top: 1px solid var(--border); }
 footer .container { padding-top: 24px; padding-bottom: 28px; }
 .small { font-size: .85rem; margin: 0; max-width: none; }
 
+/* Responsive */
 @media (min-width: 720px) {
   .thesis { grid-template-columns: repeat(3, 1fr); }
   .contrast { grid-template-columns: 1fr 1fr; }
+  .dir-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  .stage dl { grid-template-columns: 1fr 1fr; gap: 16px; }
+}
+@media (max-width: 640px) {
+  .topbar-in a.nav { display: none; }
 }
 @media (max-width: 480px) {
-  .container { padding: 48px 16px; }
+  .container { padding: 52px 16px; }
   #hero .container { padding-top: 40px; padding-bottom: 44px; }
   .stats { margin-top: 28px; }
   .btn { display: block; text-align: center; width: 100%; }
+  .btn-sm { display: inline-block; width: auto; }
   .cta-row { flex-direction: column; }
-  .steps li { padding-left: 64px; }
-  .steps li::before { left: 16px; }
+  .timeline::before { left: 17px; }
+  .stage { padding: 20px 16px 20px 56px; }
+  .stage .dot { left: 2px; }
+  .dir-body { padding-left: 18px; }
+  .topbar-in { padding: 8px 16px; }
+}
+
+/* Animations: only when the user allows motion and JS is on */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-30px, 24px); } }
+@keyframes open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  #hero .container > * { animation: fadeUp .7s ease both; }
+  #hero .container > *:nth-child(2) { animation-delay: .08s; }
+  #hero .container > *:nth-child(3) { animation-delay: .16s; }
+  #hero .container > *:nth-child(4) { animation-delay: .24s; }
+  #hero .container > *:nth-child(5) { animation-delay: .32s; }
+  #hero .container > *:nth-child(6) { animation-delay: .4s; }
+  #hero::before { animation: drift 16s ease-in-out infinite; }
+  #hero::after { animation: drift 20s ease-in-out infinite reverse; }
+  .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .js .timeline.reveal::before { transform: scaleY(0); }
+  .js .timeline.reveal.in::before { animation: grow 1.2s ease .2s both; }
+  .dir[open] .dir-body, .faq details[open] .answer { animation: open .25s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
-  .btn:hover { transform: none; }
+  .btn, #topbar, .dir .chev, .faq summary::after { transition: none; }
 }
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<div id="topbar">
+<div class="topbar-in">
+<span class="topbar-title">Комплаенс-диагностика</span>
+<a class="nav" href="#directions">Направления</a>
+<a class="nav" href="#process">Как проходит</a>
+<a class="nav" href="#faq">Вопросы</a>
+<a class="btn btn-sm" href="#cta">Консультация</a>
+</div>
+</div>
+
 <section id="hero"><div class="container">
 <span class="eyebrow">Диагностика ПОД/ФТ · криптобиржи и финтех</span>
 <h1>Выявлю несоответствия в ПОД/ФТ криптокомпании <span>до проверки регулятора</span></h1>
 <p class="lead">Для MLRO криптобирж и финтеха перед лицензированием, аудитом или после смены руководства: реестр недостатков, план корректирующих мероприятий и обучение команды.</p>
 <p><a class="btn" href="#cta">Записаться на консультацию</a></p>
 <div class="stats">
-<div class="stat"><b>15</b><span>направлений комплаенса</span></div>
-<div class="stat"><b>5</b><span>рабочих дней: экспресс-оценка</span></div>
+<div class="stat"><b data-count="15">15</b><span>направлений комплаенса</span></div>
+<div class="stat"><b data-count="5">5</b><span>рабочих дней: экспресс-оценка</span></div>
 <div class="stat"><b>6–8</b><span>недель: полная диагностика</span></div>
 </div>
 <p class="callout">Это не аудит: аудитор фиксирует несоответствия, а я помогаю их устранить и обучаю вашу команду.</p>
 </div></section>
+
 <section id="problem"><div class="container">
-<h2>Почему оценку системы ПОД/ФТ нужно проводить заранее</h2>
+<h2 class="reveal">Почему оценку системы ПОД/ФТ нужно проводить заранее</h2>
 <ul class="thesis">
-<li>
+<li class="reveal">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 4v8c0 7-4.6 11.8-11 14C9.6 26.8 5 22 5 15V7z"/><path d="M11.5 16l3 3 6-6.5"/></svg>
 <strong>Требования к VASP</strong>
 <p>Требования к поставщикам услуг в сфере виртуальных активов (VASP) имеют специфику, которую легко недооценить при построении системы внутреннего контроля.</p>
 </li>
-<li>
+<li class="reveal" style="--d:.1s">
 <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="9" height="9" rx="2"/><rect x="20" y="4" width="9" height="9" rx="2"/><rect x="20" y="20" width="9" height="9" rx="2"/><path d="M12 15l8-7M12 18l8 7"/></svg>
 <strong>Блокчейн-аналитика</strong>
 <p>Оценка рисков адресов и движения средств должна быть интегрирована в процедуры мониторинга, а не работать изолированно от них.</p>
 </li>
-<li>
+<li class="reveal" style="--d:.2s">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 29V4"/><path d="M6 5h18l-4 6 4 6H6"/></svg>
 <strong>Работа с высоким риском</strong>
 <p>Клиенты, юрисдикции и операции повышенного риска требуют отдельных процедур и документированной логики принятия решений.</p>
 </li>
 </ul>
 <div class="contrast">
-<div class="risk"><h3>Риск</h3><ul><li>Замечания регулятора на этапе лицензирования.</li><li>Недостатки системы внутреннего контроля, которые выявляются слишком поздно.</li></ul></div>
-<div class="result"><h3>Результат диагностики</h3><ul><li>Реестр недостатков с приоритизацией по уровню риска.</li><li>План корректирующих мероприятий.</li><li>Обучение команды на разборе собственных кейсов.</li><li>Повторная оценка после исправлений.</li></ul></div>
+<div class="risk reveal"><h3>Риск</h3><ul><li>Замечания регулятора на этапе лицензирования.</li><li>Недостатки системы внутреннего контроля, которые выявляются слишком поздно.</li></ul></div>
+<div class="result reveal" style="--d:.1s"><h3>Результат диагностики</h3><ul><li>Реестр недостатков с приоритизацией по уровню риска.</li><li>План корректирующих мероприятий.</li><li>Обучение команды на разборе собственных кейсов.</li><li>Повторная оценка после исправлений.</li></ul></div>
 </div>
-<p class="dir-title">Диагностика охватывает 15 направлений, среди них:</p>
-<ul class="chips">
-<li>оценка рисков</li><li>KYC</li><li>санкционный скрининг</li><li>мониторинг транзакций</li><li>Travel Rule</li><li>антифрод</li><li>блокчейн-аналитика</li><li>управление высоким риском</li>
-</ul>
-<p class="note muted">Только начинаете работать с криптоактивами? Помогу выстроить систему ПОД/ФТ корректно с самого начала.</p>
+<p class="note muted reveal">Только начинаете работать с криптоактивами? Помогу выстроить систему ПОД/ФТ корректно с самого начала.</p>
 </div></section>
+
+<section id="directions"><div class="container">
+<h2 class="reveal">15 направлений: что проверяю и как</h2>
+<p class="section-lead reveal">Нажмите на направление, чтобы увидеть, что именно входит в проверку и на каких материалах она строится.</p>
+<div class="dir-grid">
+<details class="dir reveal"><summary><span class="num">1</span>Управление и правила внутреннего контроля<span class="chev"></span></summary><div class="dir-body"><p>Правила внутреннего контроля, роли и полномочия MLRO, отчётность руководству.</p><small><b>Как проверяю:</b> документы и интервью</small></div></details>
+<details class="dir reveal"><summary><span class="num">2</span>Оценка рисков<span class="chev"></span></summary><div class="dir-body"><p>Риск-оценка бизнеса, услуг и клиентов: есть ли разделение на неотъемлемый и остаточный риск, связана ли оценка с контролями.</p><small><b>Как проверяю:</b> документы и методология</small></div></details>
+<details class="dir reveal"><summary><span class="num">3</span>KYC/KYB, CDD/EDD<span class="chev"></span></summary><div class="dir-body"><p>Идентификация, верификация, критерии EDD, повторная идентификация, PEP.</p><small><b>Как проверяю:</b> выборка кейсов онбординга</small></div></details>
+<details class="dir reveal"><summary><span class="num">4</span>SOF/SOW и UBO<span class="chev"></span></summary><div class="dir-body"><p>Глубина проверки источников средств, каскад UBO у юридических лиц.</p><small><b>Как проверяю:</b> выборка кейсов</small></div></details>
+<details class="dir reveal"><summary><span class="num">5</span>Санкции<span class="chev"></span></summary><div class="dir-body"><p>Скрининг клиентов и контрагентов, списки OFAC, EU, UN, реакция на новые пакеты, обработка совпадений.</p><small><b>Как проверяю:</b> настройки инструмента и выборка совпадений</small></div></details>
+<details class="dir reveal"><summary><span class="num">6</span>Мониторинг транзакций<span class="chev"></span></summary><div class="dir-body"><p>Покрывают ли сценарии риски бизнеса (структурирование, третьи лица, цикличность), пороги, доля ложных срабатываний, сроки разбора алертов.</p><small><b>Как проверяю:</b> список сценариев и выборка алертов</small></div></details>
+<details class="dir reveal"><summary><span class="num">7</span>Блокчейн-аналитика (KYT)<span class="chev"></span></summary><div class="dir-body"><p>Риск-скоринг входящих и исходящих операций, настройка порогов, ончейн-расследования.</p><small><b>Как проверяю:</b> настройки и выборка кейсов</small></div></details>
+<details class="dir reveal"><summary><span class="num">8</span>Travel Rule<span class="chev"></span></summary><div class="dir-body"><p>Передача данных отправителя и получателя, работа с unhosted wallets, due diligence VASP-контрагентов.</p><small><b>Как проверяю:</b> процедуры и выборка</small></div></details>
+<details class="dir reveal"><summary><span class="num">9</span>Контрагенты<span class="chev"></span></summary><div class="dir-body"><p>Due diligence партнёров, VASP и платёжных провайдеров, периодический пересмотр.</p><small><b>Как проверяю:</b> реестр и досье</small></div></details>
+<details class="dir reveal"><summary><span class="num">10</span>Антифрод<span class="chev"></span></summary><div class="dir-body"><p>Выявление клиентов под влиянием мошенников, account takeover, скрипты вмешательства, коммуникация с клиентом.</p><small><b>Как проверяю:</b> сценарии, выборка обращений, интервью с поддержкой</small></div></details>
+<details class="dir reveal"><summary><span class="num">11</span>Отчётность регулятору<span class="chev"></span></summary><div class="dir-body"><p>Сообщения о подозрительных операциях: сроки, качество обоснования, ответы на запросы.</p><small><b>Как проверяю:</b> выборка сообщений</small></div></details>
+<details class="dir reveal"><summary><span class="num">12</span>Хранение данных и аудит-трейл<span class="chev"></span></summary><div class="dir-body"><p>Сроки хранения, восстанавливается ли история решения по кейсу.</p><small><b>Как проверяю:</b> выборка кейсов</small></div></details>
+<details class="dir reveal"><summary><span class="num">13</span>Команда и качество<span class="chev"></span></summary><div class="dir-body"><p>Нагрузка, SLA, контроль качества, KPI, обучение.</p><small><b>Как проверяю:</b> метрики и интервью</small></div></details>
+<details class="dir reveal"><summary><span class="num">14</span>Инструменты и вендоры<span class="chev"></span></summary><div class="dir-body"><p>Подходят ли инструменты рискам, нет ли дублирования, что в договорах.</p><small><b>Как проверяю:</b> стек и договоры</small></div></details>
+<details class="dir reveal"><summary><span class="num">15</span>Коммуникация с клиентом<span class="chev"></span></summary><div class="dir-body"><p>Понятны ли клиенту запросы KYC/SOF, нет ли формулировок, которые копируют мошенники.</p><small><b>Как проверяю:</b> шаблоны писем и экраны приложения</small></div></details>
+</div>
+</div></section>
+
 <section id="process"><div class="container">
-<h2>Порядок работы</h2>
-<ol class="steps">
-<li><strong>Экспресс-оценка</strong><span>5 рабочих дней: выявление ключевых недостатков системы ПОД/ФТ.</span></li>
-<li><strong>Полная диагностика по 15 направлениям</strong><span>6–8 недель.</span></li>
-<li><strong>План корректирующих мероприятий и обучение команды</strong></li>
-<li><strong>Повторная оценка</strong><span>примерно через месяц после устранения недостатков.</span></li>
-</ol>
+<h2 class="reveal">Как проходит работа</h2>
+<p class="section-lead reveal">Три этапа. После экспресс-оценки можно остановиться: каждый следующий этап обсуждается по её итогам.</p>
+<div class="timeline reveal">
+<div class="stage">
+<span class="dot">1</span>
+<div class="stage-head"><h3>Экспресс-оценка</h3><span class="badge">5 рабочих дней</span></div>
+<dl>
+<div><dt>Что входит</dt><dd>Интервью с руководителем, документы, выборка кейсов по ключевым направлениям.</dd></div>
+<div><dt>Результат</dt><dd>Карта проблем по всем 15 направлениям и топ-5 рисков.
+<p class="legend"><span><i class="g"></i>зелёный: в порядке</span><span><i class="y"></i>жёлтый: требует внимания</span><span><i class="r"></i>красный: критично</span></p></dd></div>
+</dl>
+</div>
+<div class="stage">
+<span class="dot">2</span>
+<div class="stage-head"><h3>Полная диагностика и обучение</h3><span class="badge">6–8 недель</span></div>
+<dl>
+<div><dt>Что входит</dt><dd>Глубокий разбор жёлтых и красных зон, план исправлений, обучающие сессии по найденным ошибкам, памятки «правило + пример».</dd></div>
+<div><dt>Результат</dt><dd>Отчёт, план корректирующих мероприятий, обученная команда.</dd></div>
+</dl>
+</div>
+<div class="stage">
+<span class="dot">3</span>
+<div class="stage-head"><h3>Повторная оценка</h3><span class="badge">примерно через месяц после исправлений</span></div>
+<dl>
+<div><dt>Что входит</dt><dd>Новая выборка кейсов.</dd></div>
+<div><dt>Результат</dt><dd>Доля ошибок до и после: видно, что именно исправлено.</dd></div>
+</dl>
+</div>
+</div>
+<p class="after-note reveal">При необходимости повторную оценку можно проводить регулярно, например раз в квартал.</p>
 </div></section>
+
 <section id="author"><div class="container">
-<h2>Кто проводит диагностику</h2>
-<div class="author-card">
+<h2 class="reveal">Кто проводит диагностику</h2>
+<div class="author-card reveal">
 <p>Практик комплаенса в криптоиндустрии:</p>
 <ul class="facts">
 <li>полный цикл ПОД/ФТ;</li>
@@ -222,17 +361,80 @@ footer .container { padding-top: 24px; padding-bottom: 28px; }
 </ul>
 </div>
 </div></section>
+
+<section id="faq"><div class="container">
+<h2 class="reveal">Частые вопросы</h2>
+<div class="faq reveal">
+<details><summary>Для кого подходит диагностика?</summary><div class="answer"><p>Для небольших и средних VASP и финтех-компаний: перед лицензированием, перед аудитом, после смены MLRO или после претензии регулятора.</p></div></details>
+<details><summary>Чем это отличается от аудита Big Four?</summary><div class="answer"><p>Аудитор фиксирует несоответствия. Я их тоже нахожу, но дальше помогаю устранить и обучаю команду на найденных ошибках. Повторная оценка показывает долю ошибок до и после.</p></div></details>
+<details><summary>Как оформляются находки?</summary><div class="answer"><p>Каждая находка помечается критичностью (критично / важно / улучшение) и основанием: прямое требование нормы со ссылкой на статью либо вывод из риск-ориентированного подхода. Обязанности сверх требований нормы не вменяются.</p></div></details>
+<details><summary>Что нужно от нашей команды?</summary><div class="answer"><p>Документы, доступ к настройкам инструментов, выборка кейсов и интервью с руководителем и сотрудниками, в том числе службы поддержки. Доступ к данным клиентов предоставляется после NDA и договора об обработке данных.</p></div></details>
+<details><summary>Можно ли провести только экспресс-оценку?</summary><div class="answer"><p>Да. Это отдельный этап: по его итогам вы решаете, нужна ли полная диагностика.</p></div></details>
+<details><summary>Сколько это стоит?</summary><div class="answer"><p>Стоимость обсуждается на консультации. Первая консультация бесплатная.</p></div></details>
+<details><summary>Это юридическое заключение?</summary><div class="answer"><p>Нет. Диагностика содержит рекомендации и не заменяет юридическое заключение.</p></div></details>
+</div>
+</div></section>
+
 <section id="cta"><div class="container">
-<h2>Обсудим состояние вашей системы ПОД/ФТ</h2>
-<p>Первая консультация бесплатная: определю, нужна ли вам диагностика и в каком формате. Стоимость обсуждается на консультации.</p>
-<div class="cta-row">
+<h2 class="reveal">Обсудим состояние вашей системы ПОД/ФТ</h2>
+<p class="reveal">Первая консультация бесплатная: определю, нужна ли вам диагностика и в каком формате. Стоимость обсуждается на консультации.</p>
+<div class="cta-row reveal">
 <a class="btn" href="mailto:hanna.ahiyevich@gmail.com?subject=%D0%94%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B0%D0%B5%D0%BD%D1%81%D0%B0%3A%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C&amp;body=%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%AE%D1%80%D0%B8%D1%81%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D1%8F%3A%0A%D0%A6%D0%B5%D0%BB%D1%8C%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%28%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%BD%D0%BE%D0%B5%29%3A%0A">Записаться на консультацию</a>
 <a class="btn btn-alt" href="https://t.me/hannaahiyevich" rel="noopener">Написать в Telegram</a>
 </div>
-<p>Или напишите на адрес <span class="addr">hanna.ahiyevich@gmail.com</span></p>
+<p class="reveal">Или напишите на адрес <span class="addr">hanna.ahiyevich@gmail.com</span></p>
 </div></section>
+
 <footer id="footer"><div class="container">
 <p class="muted small">Диагностика не является юридической консультацией и не гарантирует получение лицензии или положительный результат проверки регулятора.</p>
 </div></footer>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('progress');
+  var top = document.getElementById('topbar');
+  var hero = document.getElementById('hero');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? h.scrollTop / max : 0;
+    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+    top.classList.toggle('show', h.scrollTop > hero.offsetHeight * 0.6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    for (var i = 0; i < items.length; i++) items[i].classList.add('in');
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    for (var j = 0; j < items.length; j++) io.observe(items[j]);
+  }
+
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduce) {
+    for (var k = 0; k < counters.length; k++) (function (el) {
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var start = null;
+      el.textContent = '0';
+      function step(ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / 1200);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(step); else el.textContent = String(target);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 450);
+    })(counters[k]);
+  }
+})();
+</script>
 </body>
 </html>
