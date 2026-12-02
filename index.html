@@ -10,166 +10,253 @@
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --soft: #f3f8f5;
-  --text: #16201d;
-  --muted: #5b6965;
+  --soft: #f1f8f4;
+  --text: #14201c;
+  --muted: #566661;
   --accent: #0f7a5f;
-  --accent-dark: #0b5e4a;
-  --line: #dde6e1;
+  --accent-dark: #0a5a47;
+  --mint: #d7efe5;
+  --line: #dbe7e1;
+  --yellow: #e8b230;
+  --red: #dc5a4f;
+  --green: #35a878;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 18px;
-  line-height: 1.65;
-}
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-section { padding: 56px 0; }
-section + section { border-top: 1px solid var(--line); }
-h1, h2 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5em; }
-h1 { font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; }
-h2 { font-size: clamp(1.4rem, 4.5vw, 1.8rem); font-weight: 700; }
-h3 { font-size: 1.05rem; margin: 0 0 .25em; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.6; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+section { padding: 72px 0; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .3em; }
 p { margin: 0 0 1em; }
 .muted { color: var(--muted); }
 .small { font-size: .9rem; }
-.kicker { color: var(--accent); font-weight: 600; font-size: .9rem; margin-bottom: 14px; }
+.center { text-align: center; }
+.hl { background: linear-gradient(transparent 62%, var(--mint) 62%); }
+.kicker { display: inline-block; background: var(--mint); color: var(--accent-dark); font-weight: 700; font-size: .85rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.btn { display: inline-block; background: var(--accent); color: #fff; padding: 16px 30px; border: 2px solid var(--accent); border-radius: 12px; font: inherit; font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; box-shadow: 0 10px 24px rgba(15,122,95,.25); }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-2px); }
+.btn-alt { background: transparent; color: var(--accent); box-shadow: none; }
+.btn-alt:hover { background: var(--mint); color: var(--accent-dark); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 
 /* Hero */
-#hero { padding-top: 72px; padding-bottom: 64px; }
-.lead { font-size: 1.2rem; max-width: 36em; margin-bottom: 1.4em; }
-.for { color: var(--muted); max-width: 36em; margin-top: 22px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
-.btn {
-  display: inline-block;
-  background: var(--accent);
-  color: #ffffff;
-  padding: 14px 26px;
-  border: 2px solid var(--accent);
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-}
-.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-.btn-alt { background: transparent; color: var(--accent); }
-.btn-alt:hover { background: var(--soft); color: var(--accent-dark); }
+#hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #e6f5ee 0%, #ffffff 62%); padding: 72px 0 56px; }
+#hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: var(--mint); opacity: .7; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1fr; gap: 44px; align-items: center; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 32em; margin-bottom: 1.4em; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .95rem; color: var(--muted); }
+.checks li::before { content: "\2713"; color: var(--accent); font-weight: 800; margin-right: 8px; }
 
-/* What you get */
-.get { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }
-.get > div { border-top: 3px solid var(--accent); padding-top: 14px; }
-.get p { margin: 0; color: var(--muted); font-size: 1rem; }
-.note { margin: 32px 0 0; color: var(--muted); }
-.note b { color: var(--text); }
+/* Risk map illustration */
+.map { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 24px 60px rgba(10,90,71,.16); }
+.map-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 14px; font-size: .95rem; }
+.map-head small { color: var(--muted); font-weight: 500; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.t { border-radius: 10px; padding: 8px 9px; min-height: 54px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; font-size: .72rem; line-height: 1.2; overflow-wrap: anywhere; }
+.t i { font-style: normal; font-weight: 800; opacity: .85; }
+.t span { font-weight: 600; }
+.t.g { background: var(--green); }
+.t.y { background: var(--yellow); color: #3b2a00; }
+.t.r { background: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; font-size: .8rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.chip { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; font-size: .85rem; font-weight: 700; box-shadow: 0 10px 26px rgba(10,90,71,.18); white-space: nowrap; }
+.chip.a { right: -6px; top: -16px; color: var(--accent-dark); }
+.chip.b { left: -6px; bottom: -16px; }
 
-/* Directions */
-details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 28px; }
-summary { cursor: pointer; padding: 16px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
-details[open] summary::after { content: "\2212"; }
-.dirs { columns: 1; padding: 0 0 18px 1.2em; margin: 0; color: var(--muted); font-size: 1rem; }
-.dirs li { margin-bottom: .35em; break-inside: avoid; }
+/* Stats */
+.stats { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--line); }
+.stats b { display: block; font-size: 2rem; line-height: 1.1; color: var(--accent); font-weight: 800; }
+.stats span { font-size: .9rem; color: var(--muted); display: block; line-height: 1.4; margin-top: 4px; }
+
+/* Benefits */
+.cards { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+.card { background: var(--soft); border-radius: 20px; padding: 26px; }
+.ico { width: 56px; height: 56px; border-radius: 16px; background: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.ico svg { width: 28px; height: 28px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; }
+.pills { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pills li { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
+.pills-title { margin: 40px 0 0; font-weight: 700; }
 
 /* Steps */
-.steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
-.steps li { display: grid; grid-template-columns: 8.5em 1fr; gap: 6px 16px; }
-.steps b { color: var(--accent); }
+#steps { background: var(--soft); }
+.steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; counter-reset: s; }
+.steps li { position: relative; background: #fff; border-radius: 20px; padding: 26px 26px 26px 26px; counter-increment: s; border: 1px solid var(--line); }
+.steps li::before { content: counter(s); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 16px; }
+.steps .when { display: inline-block; background: var(--mint); color: var(--accent-dark); font-weight: 700; font-size: .85rem; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
+.steps p { margin: 0; color: var(--muted); font-size: 1rem; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 70px; margin-top: 16px; }
+.bars span { width: 34px; border-radius: 8px 8px 0 0; background: var(--red); }
+.bars span + span { background: var(--green); }
+.bars-cap { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+
+/* Compare */
+.compare { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+.cmp { border-radius: 20px; padding: 26px; }
+.cmp.audit { background: #f3f4f4; }
+.cmp.diag { background: var(--accent); color: #fff; }
+.cmp h3 { margin-bottom: .6em; }
+.cmp ul { list-style: none; margin: 0; padding: 0; }
+.cmp li { padding: 8px 0 8px 30px; position: relative; }
+.cmp li::before { position: absolute; left: 0; top: 8px; font-weight: 800; }
+.cmp.audit li::before { content: "\2022"; color: var(--muted); }
+.cmp.diag li::before { content: "\2713"; }
+.cmp.audit { color: var(--muted); }
+
+/* About */
+.about { max-width: 720px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fact { background: var(--soft); border-radius: 18px; padding: 20px; }
+.fact b { display: block; font-size: 1.7rem; color: var(--accent); line-height: 1.1; font-weight: 800; }
+.fact span { font-size: .9rem; color: var(--muted); display: block; margin-top: 4px; line-height: 1.4; }
 
 /* CTA */
-#cta { background: var(--soft); border-top: 0; }
-.addr { overflow-wrap: anywhere; font-weight: 600; }
-
+#cta { position: relative; overflow: hidden; background: linear-gradient(135deg, #0f7a5f 0%, #0a5a47 100%); color: #fff; }
+#cta svg.net { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 520px; max-width: 80%; opacity: .18; pointer-events: none; }
+#cta .wrap { position: relative; }
+#cta p { color: #d3efe4; max-width: 34em; }
+#cta .btn { background: #fff; color: var(--accent-dark); border-color: #fff; box-shadow: none; }
+#cta .btn:hover { background: var(--mint); border-color: var(--mint); }
+#cta .btn-alt { background: transparent; color: #fff; border-color: #fff; }
+#cta .btn-alt:hover { background: rgba(255,255,255,.14); }
+#cta .btn:focus-visible { outline-color: #fff; }
+.addr { overflow-wrap: anywhere; font-weight: 700; color: #fff; }
 footer { padding: 26px 0 40px; }
 
-@media (min-width: 640px) {
-  .get { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .dirs { columns: 2; column-gap: 32px; }
+@media (min-width: 860px) {
+  .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .cards, .steps { grid-template-columns: repeat(3, 1fr); }
+  .compare { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) {
   body { font-size: 17px; }
-  section { padding: 44px 0; }
-  #hero { padding-top: 44px; padding-bottom: 48px; }
+  section { padding: 52px 0; }
+  #hero { padding: 44px 0 40px; }
   .btn { display: block; text-align: center; width: 100%; }
-  .actions { flex-direction: column; align-items: stretch; }
-  .steps li { grid-template-columns: 1fr; }
+  .chip.a { right: 8px; }
+  .chip.b { left: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  #hero .wrap > * { animation: rise .6s ease both; }
-  #hero .wrap > *:nth-child(2) { animation-delay: .08s; }
-  #hero .wrap > *:nth-child(3) { animation-delay: .16s; }
-  #hero .wrap > *:nth-child(4) { animation-delay: .24s; }
-  .btn { transition: background .2s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .hero-grid > div:first-child > * { animation: rise .6s ease both; }
+  .hero-grid > div:first-child > *:nth-child(2) { animation-delay: .08s; }
+  .hero-grid > div:first-child > *:nth-child(3) { animation-delay: .16s; }
+  .hero-grid > div:first-child > *:nth-child(4) { animation-delay: .24s; }
+  .t { animation: pop .45s ease both; }
+  .t:nth-child(1) { animation-delay: .20s; } .t:nth-child(2) { animation-delay: .25s; } .t:nth-child(3) { animation-delay: .30s; }
+  .t:nth-child(4) { animation-delay: .35s; } .t:nth-child(5) { animation-delay: .40s; } .t:nth-child(6) { animation-delay: .45s; }
+  .t:nth-child(7) { animation-delay: .50s; } .t:nth-child(8) { animation-delay: .55s; } .t:nth-child(9) { animation-delay: .60s; }
+  .t:nth-child(10) { animation-delay: .65s; } .t:nth-child(11) { animation-delay: .70s; } .t:nth-child(12) { animation-delay: .75s; }
+  .t:nth-child(13) { animation-delay: .80s; } .t:nth-child(14) { animation-delay: .85s; } .t:nth-child(15) { animation-delay: .90s; }
+  .chip.a { animation: bob 5s ease-in-out infinite; }
+  .chip.b { animation: bob 6s ease-in-out infinite reverse; }
 }
 </style>
 </head>
 <body>
 
 <section id="hero"><div class="wrap">
-<p class="kicker">Диагностика ПОД/ФТ для криптобирж и финтеха</p>
-<h1>Найду слабые места в вашем ПОД/ФТ раньше регулятора</h1>
-<p class="lead">Я руководитель комплаенса в криптоиндустрии. Проверю систему внутреннего контроля вашей компании по 15 направлениям, покажу, что исправлять в первую очередь, и обучу команду на ваших же кейсах.</p>
-<div class="actions">
-<a class="btn" href="#cta">Записаться на консультацию</a>
+<div class="hero-grid">
+<div>
+<span class="kicker">Диагностика ПОД/ФТ · криптобиржи и финтех</span>
+<h1>Найду слабые места в вашем ПОД/ФТ <span class="hl">раньше регулятора</span></h1>
+<p class="lead">Я руководитель комплаенса в криптоиндустрии. Проверю систему внутреннего контроля по 15 направлениям, покажу, что исправлять в первую очередь, и обучу команду на ваших же кейсах.</p>
+<div class="actions"><a class="btn" href="#cta">Записаться на консультацию</a></div>
+<ul class="checks"><li>Первая консультация бесплатная</li><li>Экспресс-оценка за 5 рабочих дней</li></ul>
 </div>
-<p class="muted small">Первая консультация бесплатная. Экспресс-оценка занимает 5 рабочих дней.</p>
-<p class="for">Для MLRO и руководителей VASP и финтех-компаний: перед лицензированием, внешним аудитом или после смены руководства комплаенс-функции.</p>
+<div class="map" role="img" aria-label="Пример формата карты проблем: 15 направлений в цветах светофора">
+<span class="chip a">Топ-5 рисков</span>
+<div class="map-head"><span>Карта проблем</span><small>пример формата</small></div>
+<ul class="tiles">
+<li class="t g"><i>1</i><span>Управление</span></li>
+<li class="t g"><i>2</i><span>Риски</span></li>
+<li class="t g"><i>3</i><span>KYC</span></li>
+<li class="t y"><i>4</i><span>SOF / UBO</span></li>
+<li class="t g"><i>5</i><span>Санкции</span></li>
+<li class="t y"><i>6</i><span>Мониторинг</span></li>
+<li class="t y"><i>7</i><span>KYT</span></li>
+<li class="t g"><i>8</i><span>Travel Rule</span></li>
+<li class="t g"><i>9</i><span>Контрагенты</span></li>
+<li class="t r"><i>10</i><span>Антифрод</span></li>
+<li class="t g"><i>11</i><span>Отчётность</span></li>
+<li class="t g"><i>12</i><span>Хранение</span></li>
+<li class="t g"><i>13</i><span>Команда</span></li>
+<li class="t g"><i>14</i><span>Инструменты</span></li>
+<li class="t y"><i>15</i><span>Клиенты</span></li>
+</ul>
+<p class="legend"><span><i style="background:var(--green)"></i>в порядке</span><span><i style="background:var(--yellow)"></i>требует внимания</span><span><i style="background:var(--red)"></i>критично</span></p>
+</div>
+</div>
+<div class="stats">
+<div><b>15+</b><span>специалистов в команде под моим руководством</span></div>
+<div><b>1 000+</b><span>контрагентов: due diligence и установление UBO</span></div>
+<div><b>Big Four</b><span>аудит: доказательная база и устранение замечаний</span></div>
+<div><b>ФАТФ</b><span>методология на Рекомендациях ФАТФ</span></div>
+</div>
 </div></section>
 
 <section id="get"><div class="wrap">
 <h2>Что вы получите</h2>
-<div class="get">
-<div><h3>Карту проблем</h3><p>Все 15 направлений в цветах светофора и пять главных рисков. Экспресс-оценка: 5 рабочих дней.</p></div>
-<div><h3>План и обучение</h3><p>Что исправлять и в каком порядке, с обоснованием по каждой находке. Команда разбирает свои ошибки на практике. Полная диагностика: 6–8 недель.</p></div>
-<div><h3>Повторную оценку</h3><p>Примерно через месяц после исправлений: новая выборка кейсов и доля ошибок до и после.</p></div>
+<p class="muted">Для MLRO и руководителей VASP и финтех-компаний: перед лицензированием, внешним аудитом или после смены руководства комплаенс-функции.</p>
+<div class="cards">
+<div class="card"><div class="ico"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="2"/><rect x="16" y="4" width="8" height="8" rx="2"/><rect x="4" y="16" width="8" height="8" rx="2"/><rect x="16" y="16" width="8" height="8" rx="2"/></svg></div><h3>Карту проблем</h3><p>Все 15 направлений в цветах светофора и пять главных рисков. Экспресс-оценка: 5 рабочих дней.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="4" width="16" height="20" rx="3"/><path d="M10 12l3 3 5-6"/><path d="M10 20h8"/></svg></div><h3>План и обучение</h3><p>Что исправлять и в каком порядке, с обоснованием по каждой находке. Команда разбирает свои ошибки на практике.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 22V12M12 22V6M19 22V15"/><path d="M4 25h20"/></svg></div><h3>Повторную оценку</h3><p>Примерно через месяц после исправлений: новая выборка кейсов и доля ошибок до и после.</p></div>
 </div>
-<p class="note"><b>Это не аудит.</b> Аудитор фиксирует несоответствия, а я помогаю устранить их причины и учу команду.</p>
-<details>
-<summary>Что именно я проверяю: 15 направлений</summary>
-<ol class="dirs">
-<li>Управление и правила внутреннего контроля</li>
-<li>Оценка рисков</li>
-<li>KYC/KYB, CDD/EDD</li>
-<li>Источники средств и бенефициары (SOF/SOW, UBO)</li>
-<li>Санкционный скрининг</li>
-<li>Мониторинг транзакций</li>
-<li>Блокчейн-аналитика (KYT)</li>
-<li>Travel Rule</li>
-<li>Контрагенты</li>
-<li>Антифрод</li>
-<li>Отчётность регулятору</li>
-<li>Хранение данных и аудит-трейл</li>
-<li>Команда и качество</li>
-<li>Инструменты и вендоры</li>
-<li>Коммуникация с клиентом</li>
+<p class="pills-title">Что я проверяю</p>
+<ul class="pills"><li>Управление и ПВК</li><li>Оценка рисков</li><li>KYC/KYB, CDD/EDD</li><li>Источники средств и UBO</li><li>Санкционный скрининг</li><li>Мониторинг транзакций</li><li>Блокчейн-аналитика (KYT)</li><li>Travel Rule</li><li>Контрагенты</li><li>Антифрод</li><li>Отчётность регулятору</li><li>Хранение данных и аудит-трейл</li><li>Команда и качество</li><li>Инструменты и вендоры</li><li>Коммуникация с клиентом</li></ul>
+</div></section>
+
+<section id="steps"><div class="wrap">
+<h2>Как это проходит</h2>
+<ol class="steps">
+<li><span class="when">5 рабочих дней</span><h3>Экспресс-оценка</h3><p>Интервью с руководителем, документы, выборка кейсов. На выходе карта проблем и топ-5 рисков. После неё можно остановиться.</p></li>
+<li><span class="when">6–8 недель</span><h3>Полная диагностика</h3><p>Углублённый разбор жёлтых и красных зон, план исправлений, обучающие сессии по найденным ошибкам, памятки «правило + пример».</p></li>
+<li><span class="when">примерно через месяц</span><h3>Повторная оценка</h3><p>Новая выборка кейсов показывает, что именно исправлено.</p><div class="bars" aria-hidden="true"><span style="height:64px"></span><span style="height:24px"></span></div><div class="bars-cap">Схема: доля ошибок до и после</div></li>
 </ol>
-</details>
+</div></section>
+
+<section id="not-audit"><div class="wrap">
+<h2>Это не аудит</h2>
+<div class="compare">
+<div class="cmp audit"><h3>Аудит</h3><ul><li>Фиксирует несоответствия</li><li>Вы видите, что не так</li></ul></div>
+<div class="cmp diag"><h3>Диагностика</h3><ul><li>Находит причины и помогает устранить</li><li>Вы видите, что не так, что делать и что уже исправлено</li><li>Команда учится на собственных ошибках</li></ul></div>
+</div>
 </div></section>
 
 <section id="about"><div class="wrap">
+<div class="about">
+<div>
 <h2>Кто это делает</h2>
-<p>Практик комплаенса в крипте: полный цикл ПОД/ФТ, команда 15+ специалистов, ответственность за доказательную базу и устранение замечаний на аудите Big Four, due diligence 1 000+ контрагентов.</p>
+<p>Практик комплаенса в крипте: полный цикл ПОД/ФТ, команда 15+ специалистов, ответственность за доказательную базу и устранение замечаний на аудите Big Four.</p>
 <p class="muted">Основной опыт: Беларусь, включая требования ПВТ и Национального банка. Методология построена на Рекомендациях ФАТФ, есть опыт работы и с другими регуляциями.</p>
+</div>
+</div>
 </div></section>
 
-<section id="cta"><div class="wrap">
+<section id="cta">
+<svg class="net" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><path d="M40 60L140 120L250 50L350 130L290 240L160 210L60 250Z"/><path d="M140 120L160 210M250 50L290 240M140 120L250 50"/><g fill="#fff"><circle cx="40" cy="60" r="8"/><circle cx="140" cy="120" r="10"/><circle cx="250" cy="50" r="8"/><circle cx="350" cy="130" r="10"/><circle cx="290" cy="240" r="8"/><circle cx="160" cy="210" r="10"/><circle cx="60" cy="250" r="8"/></g></svg>
+<div class="wrap">
 <h2>Давайте поговорим</h2>
 <p>Первая консультация бесплатная: разберёмся, нужна ли вам диагностика и в каком формате. Стоимость обсуждаем на разговоре. Доступ к данным клиентов только после NDA.</p>
 <div class="actions">
 <a class="btn" href="mailto:hanna.ahiyevich@gmail.com?subject=%D0%94%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B0%D0%B5%D0%BD%D1%81%D0%B0%3A%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C&amp;body=%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%AE%D1%80%D0%B8%D1%81%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D1%8F%3A%0A%D0%A6%D0%B5%D0%BB%D1%8C%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%28%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%BD%D0%BE%D0%B5%29%3A%0A">Записаться на консультацию</a>
 <a class="btn btn-alt" href="https://t.me/hannaahiyevich" rel="noopener">Написать в Telegram</a>
 </div>
-<p class="muted">Или напишите на адрес <span class="addr">hanna.ahiyevich@gmail.com</span></p>
-</div></section>
+<p>Или напишите на адрес <span class="addr">hanna.ahiyevich@gmail.com</span></p>
+</div>
+</section>
 
 <footer><div class="wrap">
-<p class="muted small">Диагностика содержит рекомендации, не является юридическим заключением и не гарантирует получение лицензии или положительный результат проверки регулятора.</p>
+<p class="muted small">Диагностика содержит рекомендации, не является юридическим заключением и не гарантирует получение лицензии или положительный результат проверки регулятора. Карта проблем на первом экране показывает формат результата и не содержит данных реальных клиентов.</p>
 </div></footer>
 
 </body>
