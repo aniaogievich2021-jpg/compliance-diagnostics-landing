@@ -82,7 +82,13 @@
       '<div class="map"><div class="map-head"><span>Карта проблем</span><small>Самооценка, не заключение</small></div><ul class="tiles">' +
       r.directions.map(tileHtml).join("") + "</ul>" +
       '<p class="legend"><span><i style="background:var(--green)"></i>✓ в порядке</span><span><i style="background:var(--yellow)"></i>! требует внимания</span><span><i style="background:var(--red)"></i>✕ критично</span><span><i style="background:var(--gray)"></i>– не оценено</span></p></div>';
-    if (r.unratedCount) h += '<p><b>Не оценено направлений: ' + r.unratedCount + ".</b> Картина неполная: серые направления не попали в топ-5.</p>";
+    h += "<p><b>Не оценено направлений: " + r.unratedCount + " из " + N + ".</b>" +
+      (r.unratedCount ? " Картина неполная: серые направления не попали в топ-5." : "") + "</p>";
+    var unknownCount = 0;
+    r.directions.forEach(function (d) { d.details.forEach(function (x) { if (x.counted && x.score === 0) unknownCount++; }); });
+    h += '<p class="note"><b>«Нет, не знаю» — тоже находка.</b> ' +
+      (unknownCount ? "Таких ответов у вас: " + unknownCount + ". Они засчитаны как 0: " : "Такой ответ засчитывается как 0: ") +
+      "если вы не знаете, как устроен процесс, это уже зона риска.</p>";
 
     h += "<h2>Топ-5 рисков</h2>";
     if (!r.top5.length) h += "<p>Красных и жёлтых направлений нет. Это хороший знак, но помните, что это самооценка.</p>";
