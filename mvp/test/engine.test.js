@@ -1,9 +1,9 @@
-// Запуск: node --test mvp/test/
+// Запуск: открыть mvp/test/index.html в браузере (двойной клик, без сервера и Node).
 // Проверяем только внешнее поведение движка: ответы на входе, статусы, топ-5 и тексты на выходе.
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const bank = require("../bank.js");
-const { diagnose } = require("../engine.js");
+(function () {
+const { test, assert } = window.TESTKIT;
+const bank = window.QUESTION_BANK;
+const diagnose = window.diagnose;
 
 const N = bank.directions.length;
 const NA = "na";
@@ -178,3 +178,5 @@ test("сводка для письма укладывается в mailto: да�
   const url = "mailto:hanna.ahiyevich@gmail.com?subject=" + encodeURIComponent("После самодиагностики") + "&body=" + encodeURIComponent(diagnose(bank, a).mailSummary);
   assert.ok(url.length < 1800, "длина mailto " + url.length);
 });
+
+})();

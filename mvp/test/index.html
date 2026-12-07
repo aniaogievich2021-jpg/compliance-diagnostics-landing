@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверки движка самодиагностики</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.3rem; }
+  #summary { padding: .6rem .9rem; border-radius: 6px; font-weight: 600; margin: 1rem 0; }
+  #summary.ok { background: #dff3e3; color: #14532d; }
+  #summary.fail { background: #fde2e2; color: #7f1d1d; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: .35rem .7rem; border-left: 5px solid; margin-bottom: 2px; }
+  li.pass { background: #f1faf3; border-color: #2e9e4f; }
+  li.fail { background: #fdf0f0; border-color: #d33; }
+  li small { display: block; color: #7f1d1d; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Проверки движка самодиагностики</h1>
+<div id="summary">Выполняется…</div>
+<ul id="results"></ul>
+
+<script src="../bank.js"></script>
+<script src="../engine.js"></script>
+<script>
+// Мини-раннер: test(имя, функция) и assert. Зелёная строка, если функция не бросила ошибку.
+window.TESTKIT = (function () {
+  var cases = [];
+  function fail(msg) { throw new Error(msg); }
+  var j = function (x) { return JSON.stringify(x); };
+  var assert = {
+    ok: function (v, m) { if (!v) fail(m || "ожидалось истинное значение"); },
+    equal: function (a, b, m) { if (a !== b) fail((m ? m + ": " : "") + "получено " + j(a) + ", ожидалось " + j(b)); },
+    deepEqual: function (a, b) { if (j(a) !== j(b)) fail("получено " + j(a) + ", ожидалось " + j(b)); }
+  };
+  return { test: function (name, fn) { cases.push({ name: name, fn: fn }); }, assert: assert, cases: cases };
+})();
+</script>
+<script src="engine.test.js"></script>
+<script>
+(function () {
+  var list = document.getElementById("results"), bad = 0;
+  window.TESTKIT.cases.forEach(function (c) {
+    var li = document.createElement("li"), err = null;
+    try { c.fn(); } catch (e) { err = e; }
+    li.className = err ? "fail" : "pass";
+    li.textContent = (err ? "✗ " : "✓ ") + c.name;
+    if (err) { bad++; var s = document.createElement("small"); s.textContent = err.message; li.appendChild(s); }
+    list.appendChild(li);
+  });
+  var n = window.TESTKIT.cases.length, el = document.getElementById("summary");
+  el.className = bad ? "fail" : "ok";
+  el.textContent = bad ? "Упало: " + bad + " из " + n : "Все проверки зелёные: " + n + " из " + n;
+})();
+</script>
+</body>
+</html>
