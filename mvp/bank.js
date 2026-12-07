@@ -19,7 +19,7 @@
  * Санкции: списки не называем. Travel Rule: порога нет, его определяет государство.
  * Ещё не сделано: показ 2-3 знакомым MLRO и сверка норм под метку «прямое требование».
  */
-window.QUESTION_BANK = {
+var QUESTION_BANK = {
   version: "v0",
   answers: [
     { label: "Да, подтверждено документами или выборкой", score: 3 },
@@ -191,3 +191,7 @@ window.QUESTION_BANK = {
     }
   ]
 };
+
+// Читается и браузером (window.QUESTION_BANK), и Node (require("./bank.js")).
+if (typeof window !== "undefined") window.QUESTION_BANK = QUESTION_BANK;
+if (typeof module !== "undefined" && module.exports) module.exports = QUESTION_BANK;
