@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банк вопросов: проверка</title>
+<style>
+  :root { --accent:#0f7a5f; --green:#0f7a5f; --yellow:#c98a00; --red:#c0392b; --gray:#8a949c; --ink:#1d2b27; --line:#d9e4df; --bg:#f6faf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 8px; } h2 { font-size:20px; margin:36px 0 12px; }
+  .note { background:var(--bg); border:1px solid var(--line); border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .tile { border-radius:8px; padding:8px 10px; color:#fff; font-size:13px; min-height:64px; }
+  .tile b { display:block; font-size:12px; opacity:.95; margin-top:4px; }
+  .s-green{background:var(--green)} .s-yellow{background:var(--yellow)} .s-red{background:var(--red)} .s-gray{background:var(--gray)}
+  .profile { margin:16px 0 24px; } .profile h3 { margin:0 0 8px; font-size:16px; }
+  .ctl { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  .ctl input { width:5em; font:inherit; padding:4px 6px; }
+  details.dir { border:1px solid var(--line); border-radius:8px; margin:8px 0; padding:0 16px; }
+  details.dir[open] { padding-bottom:12px; }
+  summary { cursor:pointer; padding:12px 0; font-weight:600; }
+  summary:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .tag { display:inline-block; font-size:12px; font-weight:400; padding:1px 8px; border-radius:99px; border:1px solid var(--line); margin-left:6px; background:var(--bg); }
+  .tag.warn { border-color:var(--yellow); color:#7a5200; }
+  dl { margin:8px 0 0; } dt { font-weight:600; margin-top:10px; } dd { margin:2px 0 0; }
+  ol { margin:4px 0 0; padding-left:22px; }
+  .ask { background:#fff8e1; border:1px solid #f0d98a; border-radius:6px; padding:8px 12px; margin-top:10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { border:1px solid var(--line); padding:6px 8px; text-align:left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Банк вопросов v0: проверка</h1>
+  <p class="note">Банк подтверждён Аней по всем направлениям, но ещё не показан знакомым MLRO. Он построен только на таблице «Что проверяем / Как проверяем» и решениях спеки. Статей законов, порогов и цифр нет. Метка основания везде «вывод из риск-ориентированного подхода»: «прямое требование нормы» ставит только Аня после сверки норм.</p>
+  <p id="progress"></p>
+
+  <h2>Шкала ответов</h2>
+  <table id="scale"><tr><th>Ответ</th><th>Баллов</th></tr></table>
+  <p>Отдельно «Не применимо»: вопрос исключается из расчёта.</p>
+
+  <h2>Тестовые прогоны: границы и веса</h2>
+  <p>Три выдуманных профиля. Границы можно менять и сразу видеть, как перекрашивается карта. Вес 2 у KYT, мониторинга, санкций и Travel Rule влияет только на порядок в топ-5.</p>
+  <div class="ctl">
+    <label>Зелёный от <input id="tg" type="number" step="0.1" min="0" max="3"></label>
+    <label>Жёлтый от <input id="ty" type="number" step="0.1" min="0" max="3"></label>
+    <button id="reset" type="button">Вернуть 2,5 и 1,5</button>
+  </div>
+  <div id="profiles"></div>
+
+  <h2>Направления (подтверждаются по одному)</h2>
+  <div id="dirs"></div>
+</main>
+<script src="bank.js"></script>
+<script>
+(function () {
+  var B = window.QUESTION_BANK, D = B.directions;
+  var STATUS = { green:"зелёный", yellow:"жёлтый", red:"красный", gray:"не оценено" };
+
+  // Профили: баллы по двум вопросам каждого направления (null = «не применимо»), порядок как в банке.
+  var PROFILES = [
+    { name:"Слабая компания", s:[[0,0],[1,0],[1,1],[0,0],[1,0],[0,1],[0,0],[0,0],[1,0],[0,0],[1,1],[2,1],[1,0],[1,1],[0,1]] },
+    { name:"Средняя компания", s:[[3,2],[2,1],[3,2],[1,2],[3,3],[2,2],[2,1],[1,1],[2,3],[1,0],[3,2],[2,2],[2,1],[3,2],[1,2]] },
+    { name:"Сильная компания", s:[[3,3],[3,3],[3,3],[3,2],[3,3],[3,3],[3,3],[3,3],[3,3],[2,2],[3,3],[3,3],[3,2],[3,3],[null,3]] }
+  ];
+
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function fmt(x) { return String(x).replace(".", ","); }
+
+  function score(pair) {
+    var v = pair.filter(function (x) { return x !== null; });
+    if (!v.length) return null;
+    return v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+  }
+  function status(sc, g, y) {
+    if (sc === null) return "gray";
+    return sc >= g ? "green" : sc >= y ? "yellow" : "red";
+  }
+  // Топ-5: оценка по возрастанию, при равенстве вес выше, затем порядок в списке.
+  function top5(rows) {
+    return rows.filter(function (r) { return r.st === "red" || r.st === "yellow"; })
+      .sort(function (a, b) { return a.sc - b.sc || b.w - a.w || a.i - b.i; }).slice(0, 5);
+  }
+
+  var tg = document.getElementById("tg"), ty = document.getElementById("ty");
+  tg.value = B.thresholds.green; ty.value = B.thresholds.yellow;
+
+  function renderProfiles() {
+    var g = parseFloat(tg.value), y = parseFloat(ty.value), box = document.getElementById("profiles");
+    box.innerHTML = "";
+    PROFILES.forEach(function (p) {
+      var rows = D.map(function (d, i) { var sc = score(p.s[i]); return { i:i, d:d, w:d.weight, sc:sc, st:status(sc, g, y) }; });
+      var cnt = { green:0, yellow:0, red:0, gray:0 };
+      rows.forEach(function (r) { cnt[r.st]++; });
+      var wrap = el("div", "profile");
+      wrap.appendChild(el("h3", "", esc(p.name) + ": зелёных " + cnt.green + ", жёлтых " + cnt.yellow + ", красных " + cnt.red + (cnt.gray ? ", не оценено " + cnt.gray : "")));
+      var grid = el("div", "grid");
+      rows.forEach(function (r) {
+        grid.appendChild(el("div", "tile s-" + r.st, esc(r.d.name) + "<b>" + STATUS[r.st] + (r.sc === null ? "" : " · " + fmt(r.sc.toFixed(1))) + "</b>"));
+      });
+      wrap.appendChild(grid);
+      var t = top5(rows);
+      wrap.appendChild(el("p", "", "<b>Топ-5:</b> " + (t.length ? t.map(function (r) { return esc(r.d.name) + " (" + fmt(r.sc.toFixed(1)) + (r.w === 2 ? ", вес 2" : "") + ")"; }).join("; ") : "красных и жёлтых нет")));
+      box.appendChild(wrap);
+    });
+  }
+  tg.addEventListener("input", renderProfiles); ty.addEventListener("input", renderProfiles);
+  document.getElementById("reset").addEventListener("click", function () {
+    tg.value = B.thresholds.green; ty.value = B.thresholds.yellow; renderProfiles();
+  });
+
+  var scale = document.getElementById("scale");
+  B.answers.forEach(function (a) { var r = scale.insertRow(); r.insertCell().textContent = a.label; r.insertCell().textContent = a.score; });
+
+  var dirs = document.getElementById("dirs"), done = 0;
+  D.forEach(function (d, i) {
+    if (d.confirmed) done++;
+    var det = el("details", "dir");
+    var sum = el("summary", "", (i + 1) + ". " + esc(d.name) +
+      '<span class="tag">вес ' + d.weight + "</span>" +
+      (d.weakSupport ? '<span class="tag warn">ориентир, а не норма</span>' : "") +
+      '<span class="tag' + (d.confirmed ? "" : " warn") + '">' + (d.confirmed ? "подтверждено" : "не подтверждено") + "</span>");
+    det.appendChild(sum);
+    var html = "<dl><dt>Вопросы</dt><dd><ol>" + d.questions.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></dd>" +
+      "<dt>В чём вероятный пробел</dt><dd>" + esc(d.gap) + "</dd>" +
+      "<dt>Что проверить первым</dt><dd>" + esc(d.checkFirst) + "</dd>" +
+      "<dt>Основание</dt><dd>" + esc(B.basisLabels[d.basis]) + "</dd></dl>";
+    if (d.toCheck.length) html += '<div class="ask"><b>Проверить Ане:</b><ul>' + d.toCheck.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+    det.appendChild(el("div", "", html));
+    dirs.appendChild(det);
+  });
+  document.getElementById("progress").innerHTML = "<b>Подтверждено направлений: " + done + " из " + D.length + ".</b>";
+  renderProfiles();
+})();
+</script>
+</body>
+</html>
