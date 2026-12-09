@@ -13,6 +13,10 @@
 <title>Комплаенс-диагностика для криптобирж и финтеха</title>
 <meta name="description" content="Проверю систему ПОД/ФТ вашей криптобиржи или финтеха по 15 направлениям, покажу, что исправлять в первую очередь, и обучу команду. Экспресс-оценка за 5 рабочих дней.">
 <style>
+.about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}.who{margin-bottom:1em}.who b{display:block;font-size:1.2rem;font-weight:700}.who span{color:var(--muted);font-size:.95rem}.link-in{color:var(--accent-dark);font-weight:600;text-decoration:underline;text-underline-offset:4px}.facts-about{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:24px}.facts-about div+div{margin-top:16px}.facts-about dt{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:4px}.facts-about dd{margin:0;font-size:.95rem}@media(min-width:860px){.about-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+
+.finds{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}.find{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;border-top:4px solid var(--accent)}.find-tag{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:10px}.find h3{margin-bottom:.4em}.find p{color:var(--muted);margin:0 0 .8em}.find .first{font-size:.92rem;border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}.find .first b{color:var(--text);font-weight:600}@media(min-width:860px){.finds{grid-template-columns:1fr 1fr}}
+
 @font-face{font-family:"Open Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/opensans-cyrillic.woff2) format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:"Open Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/opensans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Open Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/opensans-symbols.woff2) format("woff2");unicode-range:U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF}
@@ -51,9 +55,6 @@ p{margin:0 0 1em}
 .ico{display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .ico svg{width:26px;height:26px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card p,.steps p{margin:0;font-size:1rem}
-.pills{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.pills li{background:#fff;padding:6px 14px;font-size:.9rem}
-.pills-title{margin:40px 0 0;font-weight:600}
 .steps li{position:relative;counter-increment:s}
 .steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;margin-bottom:16px}
 .steps .when{display:inline-block;font-size:.85rem;padding:3px 12px;margin-bottom:10px}
@@ -92,6 +93,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 #hero{position:relative;overflow:hidden;background:#000;color:#fff;padding:88px 0 56px}
 #hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 90% 0%,rgba(15,122,95,.5),transparent 70%)}
 .lead{font-size:1.15rem;color:#d0d0ce;max-width:32em;margin-bottom:1.4em}
+.hero-finds{margin:18px 0 0;font-size:.95rem;color:#d0d0ce}.hero-finds a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 #hero .checks{color:#d0d0ce}#hero .checks li::before{color:var(--lt)}
 .map{position:relative;background:#fff;color:#000;border-radius:8px;padding:18px}
 .map-head small,.legend{color:var(--muted)}
@@ -101,13 +103,12 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offse
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
 .ico{width:48px;height:48px;border-radius:50%;background:var(--accent)}.ico svg{stroke:#fff}
 .card p,.steps p{color:var(--muted)}
-.pills li{border:1px solid var(--line);border-radius:100px}
 #steps{background:var(--soft)}
 .steps li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px}
 .steps li::before{background:var(--accent);color:#fff;font-weight:700}
 .steps .when{border:1px solid var(--accent);color:var(--accent-dark);border-radius:100px;font-weight:600}
 .bars-cap{color:var(--muted)}
-.cmp{border-radius:8px;padding:26px}.cmp.audit{background:var(--soft);color:var(--muted)}.cmp.audit li::before{color:var(--muted)}
+.cmp{border-radius:8px;padding:20px 24px}.cmp.audit{background:var(--soft);color:var(--muted)}.cmp.audit li::before{color:var(--muted)}
 .cmp.diag{background:#000;color:#fff}.cmp.diag li::before{color:var(--lt)}
 #cta{background:#000;color:#fff;border-top:8px solid var(--accent)}
 #cta svg.net{opacity:.12}#cta p,.addr{color:#fff}
@@ -128,6 +129,9 @@ footer{background:#000}footer .muted{color:#c9c9c7}
   .t:nth-child(13) { animation-delay: .80s; } .t:nth-child(14) { animation-delay: .85s; } .t:nth-child(15) { animation-delay: .90s; }
   .chip.a { animation: bob 5s ease-in-out 3; }
 }
+.t{padding:0}.t button{width:100%;height:100%;min-height:54px;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;background:none;border:0;border-radius:4px;color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:break-word}.t button:hover{filter:brightness(1.08)}.t button[aria-pressed=true]{outline:3px solid #000;outline-offset:2px}.t button:focus-visible{outline:3px solid #000;outline-offset:2px}
+.tinfo{margin-top:14px;padding:14px 16px;background:var(--soft);border-radius:4px;border-left:4px solid var(--accent);font-size:.9rem;color:#000}.tinfo h4{margin:0 0 8px;font-size:1rem}.tinfo p{margin:0 0 8px}.tinfo p:last-child{margin:0}.tinfo-hint{color:var(--muted)}.tinfo .lbl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark)}.tinfo .weak{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 9px;border-radius:99px;border:1px solid var(--yellow);background:#fff8e1;color:#7a5200;margin-left:8px;vertical-align:middle}
+.steps li p+p{margin-top:.7em}
 @media(max-width:480px){body{font-size:16px}section{padding:52px 0}#hero{padding:52px 0 40px}.btn{display:block;text-align:center;width:100%}.chip.a{right:8px}.nav-links{display:none}.tiles{grid-template-columns:repeat(2,1fr)}.t{font-size:.8rem;min-height:58px;overflow-wrap:break-word}}
 </style>
 </head>
@@ -145,35 +149,37 @@ footer{background:#000}footer .muted{color:#c9c9c7}
 <p class="lead">Знаю, где обычно ошибаются в ПОД/ФТ, и помогаю командам это исправить: проверяю 15 направлений и разбираю ошибки на реальных кейсах.</p>
 <div class="actions"><a class="btn" href="#cta">Записаться на консультацию</a><a class="link-alt" href="mvp/">Пройти самодиагностику →</a></div>
 <ul class="checks"><li>Первая консультация бесплатная</li><li>Экспресс-оценка за 5 рабочих дней</li><li>Основной опыт: Беларусь, ПВТ и Нацбанк</li></ul>
+<p class="hero-finds">Типичные находки: обрыв цепочки UBO, алерты без разбора, нет аудит-трейла. <a href="#findings">Смотреть примеры →</a></p>
 </div>
-<div class="map" role="img" aria-label="Пример формата карты проблем, 15 направлений: 10 в порядке, 4 требуют внимания (SOF/UBO, мониторинг, KYT, клиенты), 1 критично (антифрод)">
+<div class="map" role="group" aria-label="Пример формата карты проблем, 15 направлений: 10 в порядке, 4 требуют внимания (SOF/UBO, мониторинг, KYT, клиенты), 1 критично (антифрод). Плитки нажимаются">
 <span class="chip a">Топ-5 рисков</span>
 <div class="map-head"><span>Карта проблем</span><small>пример формата</small></div>
 <ul class="tiles">
-<li class="t g"><i>1</i><span>Управление</span></li>
-<li class="t g"><i>2</i><span>Риски</span></li>
-<li class="t g"><i>3</i><span>KYC</span></li>
-<li class="t y"><i>4</i><span>SOF / UBO</span></li>
-<li class="t g"><i>5</i><span>Санкции</span></li>
-<li class="t y"><i>6</i><span>Мониторинг</span></li>
-<li class="t y"><i>7</i><span>KYT</span></li>
-<li class="t g"><i>8</i><span>Travel Rule</span></li>
-<li class="t g"><i>9</i><span>Контрагенты</span></li>
-<li class="t r"><i>10</i><span>Антифрод</span></li>
-<li class="t g"><i>11</i><span>Отчётность</span></li>
-<li class="t g"><i>12</i><span>Хранение</span></li>
-<li class="t g"><i>13</i><span>Команда</span></li>
-<li class="t g"><i>14</i><span>Инструменты</span></li>
-<li class="t y"><i>15</i><span>Клиенты</span></li>
+<li class="t g"><button type="button" data-i="0" aria-pressed="false"><i>1</i><span>Управление</span></button></li>
+<li class="t g"><button type="button" data-i="1" aria-pressed="false"><i>2</i><span>Риски</span></button></li>
+<li class="t g"><button type="button" data-i="2" aria-pressed="false"><i>3</i><span>KYC</span></button></li>
+<li class="t y"><button type="button" data-i="3" aria-pressed="false"><i>4</i><span>SOF / UBO</span></button></li>
+<li class="t g"><button type="button" data-i="4" aria-pressed="false"><i>5</i><span>Санкции</span></button></li>
+<li class="t y"><button type="button" data-i="5" aria-pressed="false"><i>6</i><span>Мониторинг</span></button></li>
+<li class="t y"><button type="button" data-i="6" aria-pressed="false"><i>7</i><span>KYT</span></button></li>
+<li class="t g"><button type="button" data-i="7" aria-pressed="false"><i>8</i><span>Travel Rule</span></button></li>
+<li class="t g"><button type="button" data-i="8" aria-pressed="false"><i>9</i><span>Контрагенты</span></button></li>
+<li class="t r"><button type="button" data-i="9" aria-pressed="false"><i>10</i><span>Антифрод</span></button></li>
+<li class="t g"><button type="button" data-i="10" aria-pressed="false"><i>11</i><span>Отчётность</span></button></li>
+<li class="t g"><button type="button" data-i="11" aria-pressed="false"><i>12</i><span>Хранение</span></button></li>
+<li class="t g"><button type="button" data-i="12" aria-pressed="false"><i>13</i><span>Команда</span></button></li>
+<li class="t g"><button type="button" data-i="13" aria-pressed="false"><i>14</i><span>Инструменты</span></button></li>
+<li class="t y"><button type="button" data-i="14" aria-pressed="false"><i>15</i><span>Клиенты</span></button></li>
 </ul>
 <p class="legend"><span><i style="background:#1f7a56"></i>в порядке</span><span><i style="background:var(--yellow)"></i>требует внимания</span><span><i style="background:#b8372d"></i>критично</span></p>
+<div class="tinfo" id="tinfo" aria-live="polite"><p class="tinfo-hint">Нажмите на плитку: покажу, что проверяю в этом направлении и какие пробелы там встречаются.</p></div>
 </div>
 </div>
 <div class="stats">
-<div><b>15+</b><span>специалистов в команде под моим руководством</span></div>
+<div><b>7+ лет</b><span>в крипте и финансовом мониторинге, с 2019 года</span></div>
+<div><b>15+</b><span>опыт руководства командой ПОД/ФТ из 15+ специалистов</span></div>
 <div><b>1 000+</b><span>контрагентов: due diligence и установление UBO</span></div>
 <div><b>Big Four</b><span>аудит: доказательная база и устранение замечаний</span></div>
-<div><b>ФАТФ</b><span>методология на Рекомендациях ФАТФ</span></div>
 </div>
 </div></section>
 
@@ -185,35 +191,53 @@ footer{background:#000}footer .muted{color:#c9c9c7}
 <div class="card"><div class="ico"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="4" width="16" height="20" rx="3"/><path d="M10 12l3 3 5-6"/><path d="M10 20h8"/></svg></div><h3>План и обучение</h3><p>Что исправлять и в каком порядке, с обоснованием по каждой находке. Команда разбирает свои ошибки на практике.</p></div>
 <div class="card"><div class="ico"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 22V12M12 22V6M19 22V15"/><path d="M4 25h20"/></svg></div><h3>Повторную оценку</h3><p>Примерно через месяц после исправлений: новая выборка кейсов и доля ошибок до и после.</p></div>
 </div>
-<h3 class="pills-title">Что я проверяю</h3>
-<ul class="pills"><li>Управление и правила внутреннего контроля (ПВК)</li><li>Оценка рисков</li><li>KYC/KYB, CDD/EDD</li><li>Источники средств и UBO</li><li>Санкционный скрининг</li><li>Мониторинг транзакций</li><li>Блокчейн-аналитика (KYT)</li><li>Travel Rule</li><li>Контрагенты</li><li>Антифрод</li><li>Отчётность регулятору</li><li>Хранение данных и аудит-трейл</li><li>Команда и качество</li><li>Инструменты и вендоры</li><li>Коммуникация с клиентом</li></ul>
+</div></section>
+
+<section id="findings"><div class="wrap">
+<h2>Что обычно находится</h2>
+<p class="muted">Типичные пробелы, которые я ищу в первую очередь. Это формат результата, а не данные конкретных клиентов.</p>
+<div class="finds">
+<article class="find"><span class="find-tag">Источники средств и UBO</span><h3>Цепочка владения обрывается на первом уровне</h3><p>Источник средств принимается по заявлению клиента, а до физических лиц цепочку никто не доводит.</p><p class="first"><b>Проверяю первым:</b> несколько досье юрлиц, цепочка владения до физических лиц.</p></article>
+<article class="find"><span class="find-tag">Мониторинг транзакций</span><h3>Сценарии по умолчанию, алерты копятся</h3><p>Сценарии не привязаны к рискам бизнеса, а неразобранные алерты лежат неделями.</p><p class="first"><b>Проверяю первым:</b> список сценариев против оценки рисков и возраст неразобранных алертов.</p></article>
+<article class="find"><span class="find-tag">Блокчейн-аналитика (KYT)</span><h3>Скоринг подключён, реакции на риск нет</h3><p>Пороги оставлены по умолчанию, и не определено, что делать с высоким риском.</p><p class="first"><b>Проверяю первым:</b> настройки порогов и кейсы с высоким скорингом: что с ними сделали и где это записано.</p></article>
+<article class="find"><span class="find-tag">Хранение данных и аудит-трейл</span><h3>Решение по кейсу не восстановить</h3><p>Данные хранятся, но нет автора, даты или основания решения.</p><p class="first"><b>Проверяю первым:</b> несколько закрытых кейсов: можно ли по каждому восстановить ход решения.</p></article>
+</div>
 </div></section>
 
 <section id="steps"><div class="wrap">
 <h2>Как это проходит</h2>
 <ol class="steps">
-<li><span class="when">5 рабочих дней</span><h3>Экспресс-оценка</h3><p>Интервью с руководителем, документы, выборка кейсов. На выходе карта проблем и топ-5 рисков. После неё можно остановиться.</p></li>
+<li><span class="when">5 рабочих дней</span><h3>Экспресс-оценка</h3><p>Что входит: интервью с руководителем комплаенс-функции, ПВК и процедуры, настройки инструментов (мониторинг, скрининг, KYT), выборка кейсов по ключевым направлениям: досье клиентов, алерты, закрытые решения.</p><p>На выходе: карта по всем 15 направлениям, топ-5 рисков и обоснование каждой оценки. Это оценка по выборке, а не полный аудит. После неё можно остановиться.</p></li>
 <li><span class="when">6–8 недель</span><h3>Полная диагностика</h3><p>Углублённый разбор жёлтых и красных зон, план исправлений, обучающие сессии по найденным ошибкам, памятки «правило + пример».</p></li>
 <li><span class="when">примерно через месяц</span><h3>Повторная оценка</h3><p>Новая выборка кейсов показывает, что именно исправлено.</p><div class="bars" aria-hidden="true"><span style="height:64px"></span><span style="height:24px"></span></div><div class="bars-cap">Схема: доля ошибок до и после</div></li>
 </ol>
 <p class="cta-mid"><a class="btn" href="#cta">Записаться на консультацию</a></p>
 </div></section>
 
-<section id="not-audit"><div class="wrap">
-<h2>Это не аудит</h2>
+<section id="not-audit" style="padding:48px 0"><div class="wrap">
+<h2>Диагностика дополняет аудит</h2>
 <div class="compare">
-<div class="cmp audit"><h3>Классический аудит</h3><ul><li>Фиксирует несоответствия</li><li>Вы видите, что не так</li></ul></div>
+<div class="cmp audit"><h3>Аудит</h3><ul><li>Фиксирует соответствие и несоответствия требованиям</li><li>Результат: заключение о том, что не так</li></ul></div>
 <div class="cmp diag"><h3>Диагностика</h3><ul><li>Находит причины и помогает устранить</li><li>Вы видите, что не так, что делать и что уже исправлено</li><li>Команда учится на собственных ошибках</li></ul></div>
 </div>
 </div></section>
 
 <section id="about"><div class="wrap">
-<div class="about">
+<div class="about-grid">
 <div>
 <h2>Кто это делает</h2>
-<p>Практик комплаенса в крипте: полный цикл ПОД/ФТ, команда 15+ специалистов, ответственность за доказательную базу и устранение замечаний на аудите Big Four.</p>
-<p class="muted">Основной опыт: Беларусь, включая требования ПВТ и Национального банка. Методология построена на Рекомендациях ФАТФ, есть опыт работы и с другими регуляциями.</p>
+<p class="who"><b>Анна Огиевич</b><span>AML Compliance Lead · VASP · блокчейн-аналитика</span></p>
+<p>Я практик комплаенса в крипте и специализируюсь на ПОД/ФТ для лицензированных VASP. Прошла полный цикл: от построения процессов и руководства командой до подготовки доказательной базы и устранения замечаний аудитора. Поэтому в диагностике смотрю не на формальное наличие документов, а на то, как решения подтверждаются на практике.</p>
+<p>Работаю руками с блокчейн-аналитикой: мониторинг транзакций, due diligence контрагентов и ончейн-расследования.</p>
+<p class="muted">Основной опыт: Беларусь, включая требования ПВТ и Национального банка. Методологию строю на Рекомендациях ФАТФ, есть опыт и с другими регуляциями.</p>
+<p><a class="link-in" href="https://www.linkedin.com/in/hanna-ahiyevich" rel="noopener">Профиль в LinkedIn →</a></p>
 </div>
+<dl class="facts-about">
+<div><dt>Путь</dt><dd>банк (2015–2017) → финансовый мониторинг в криптобирже (2019–2024) → руководитель бэк-офиса регулируемой криптобиржи в режиме ПВТ (с 2024)</dd></div>
+<div><dt>Инструменты</dt><dd>Crystal Blockchain, MistTrack/SlowMist, AMLBot</dd></div>
+<div><dt>Сети</dt><dd>BTC, ETH, TRON и другие</dd></div>
+<div><dt>Образование</dt><dd>магистр, экономическая информатика, Белорусский государственный экономический университет</dd></div>
+</dl>
 </div>
 </div></section>
 
@@ -221,7 +245,7 @@ footer{background:#000}footer .muted{color:#c9c9c7}
 <svg class="net" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><path d="M40 60L140 120L250 50L350 130L290 240L160 210L60 250Z"/><path d="M140 120L160 210M250 50L290 240M140 120L250 50"/><g fill="#fff"><circle cx="40" cy="60" r="8"/><circle cx="140" cy="120" r="10"/><circle cx="250" cy="50" r="8"/><circle cx="350" cy="130" r="10"/><circle cx="290" cy="240" r="8"/><circle cx="160" cy="210" r="10"/><circle cx="60" cy="250" r="8"/></g></svg>
 <div class="wrap">
 <h2>Давайте поговорим</h2>
-<p>Первая консультация бесплатная: разберёмся, нужна ли вам диагностика и в каком формате. Стоимость обсуждаем на разговоре. Доступ к данным клиентов только после NDA.</p>
+<p>Первая консультация бесплатная: 30 минут, онлайн. Разберём вашу ситуацию и скажу, нужна ли вам диагностика и в каком формате. Стоимость платной части обсуждаем после этого разговора. Доступ к данным клиентов только после NDA.</p>
 <div class="actions">
 <a class="btn" href="mailto:hanna.ahiyevich@gmail.com?subject=%D0%94%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B0%D0%B5%D0%BD%D1%81%D0%B0%3A%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C&amp;body=%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%AE%D1%80%D0%B8%D1%81%D0%B4%D0%B8%D0%BA%D1%86%D0%B8%D1%8F%3A%0A%D0%A6%D0%B5%D0%BB%D1%8C%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%28%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%BD%D0%BE%D0%B5%29%3A%0A">Написать на почту</a>
 <a class="btn btn-alt" href="https://t.me/hannaahiyevich" rel="noopener">Написать в Telegram</a>
@@ -235,5 +259,10 @@ footer{background:#000}footer .muted{color:#c9c9c7}
 <p class="muted small">Диагностика содержит рекомендации, не является юридическим заключением и не гарантирует получение лицензии или положительный результат проверки регулятора. Карта проблем на первом экране показывает формат результата и не содержит данных реальных клиентов.</p>
 </div></footer>
 
+<script>
+(function(){var D=[{"n": "Управление и ПВК", "g": "Правила существуют формально, а полномочия MLRO и путь отчётности до руководства не закреплены или не работают на практике.", "c": "Найдите в правилах раздел о полномочиях MLRO и последний отчёт руководству с принятым по нему решением.", "w": 0}, {"n": "Оценка рисков", "g": "Оценка есть, но не показывает, какой контроль закрывает какой риск, поэтому остаточный риск не виден.", "c": "Возьмите один высокий риск из оценки и проследите, какой контроль на него отвечает.", "w": 0}, {"n": "KYC/KYB, CDD/EDD", "g": "Базовый онбординг работает, но критерии EDD и повторной идентификации не формализованы или применяются по-разному.", "c": "Возьмите несколько недавних досье и проверьте, что уровень проверки следует из описанных критериев.", "w": 0}, {"n": "Источники средств и UBO", "g": "Источник средств принимается по заявлению клиента, а цепочка владения обрывается на первом уровне.", "c": "Выберите несколько досье юрлиц и пройдите цепочку владения до физических лиц.", "w": 0}, {"n": "Санкционный скрининг", "g": "Скрининг идёт, но состав списков, частота обновления или разбор совпадений не закреплены.", "c": "Сверьте перечень применимых списков с тем, что реально подключено в инструменте, и посмотрите решения по последним совпадениям.", "w": 0}, {"n": "Мониторинг транзакций", "g": "Сценарии работают в настройках по умолчанию и не привязаны к рискам бизнеса, а алерты копятся.", "c": "Сопоставьте список сценариев с оценкой рисков и посмотрите, как давно лежат неразобранные алерты.", "w": 0}, {"n": "Блокчейн-аналитика (KYT)", "g": "Скоринг подключён, но реакция на высокий риск не определена, и пороги оставлены по умолчанию.", "c": "Посмотрите настройки порогов и несколько кейсов с высоким скорингом: что с ними было сделано и где это записано.", "w": 0}, {"n": "Travel Rule", "g": "Передача данных есть, но порядок для внешних кошельков и проверка VASP-контрагентов не описаны.", "c": "Возьмите несколько недавних переводов и проследите, какие данные ушли и как проверен контрагент.", "w": 0}, {"n": "Контрагенты", "g": "Контрагента проверили при подключении и больше не пересматривали, а реестр неполон.", "c": "Откройте реестр и для нескольких контрагентов найдите дату последнего пересмотра.", "w": 0}, {"n": "Антифрод", "g": "Мошенничество разбирают по факту жалобы клиента, а заранее выявлять такие случаи и вмешиваться никто не поручен.", "c": "Попросите выборку обращений о мошенничестве и посмотрите, были ли предупреждения до перевода или только разбор после.", "w": 1}, {"n": "Отчётность регулятору", "g": "Сообщения уходят, но срок не контролируется, а обоснование сводится к шаблонной фразе.", "c": "Возьмите несколько последних сообщений и проверьте срок отправки и то, читается ли обоснование без дополнительных пояснений.", "w": 1}, {"n": "Хранение данных и аудит-трейл", "g": "Данные хранятся, но решение по кейсу восстановить нельзя: нет автора, даты или основания.", "c": "Выберите несколько закрытых кейсов и попробуйте восстановить по каждому ход решения.", "w": 0}, {"n": "Команда и качество", "g": "Нагрузка и качество не измеряются, обучение общее и не связано с реальными ошибками.", "c": "Попросите метрики нагрузки и сроков разбора и последний отчёт контроля качества.", "w": 0}, {"n": "Инструменты и вендоры", "g": "Инструменты накопились исторически: часть функций дублируется, а часть рисков не покрыта ни одним.", "c": "Составьте список инструментов и против каждого запишите, какой риск он закрывает.", "w": 0}, {"n": "Коммуникация с клиентом", "g": "Запросы звучат так же, как письма мошенников, и клиенту трудно отличить настоящий запрос от поддельного.", "c": "Откройте шаблоны писем и экраны запроса документов и прочитайте их глазами клиента, которого предупреждали о мошенниках.", "w": 1}];var box=document.getElementById("tinfo"),btns=document.querySelectorAll(".tiles button");
+function esc(t){var e=document.createElement("div");e.textContent=t;return e.innerHTML}
+btns.forEach(function(b){b.addEventListener("click",function(){var d=D[+b.dataset.i];btns.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});box.innerHTML="<h4>"+esc(d.n)+(d.w?'<span class="weak">ориентир, а не норма</span>':"")+"</h4><p><span class=\"lbl\">Типичный пробел</span>"+esc(d.g)+"</p><p><span class=\"lbl\">Что проверить первым</span>"+esc(d.c)+"</p>"})});})();
+</script>
 </body>
 </html>
